@@ -42,8 +42,8 @@ Meme Mayhem\Mods
 MOD_MANAGER:AddMod(function(Api)
     Api:CopyCharacter("naysayer", {
         id = "my_character",
-        display_name = "First Mod Character",
-        short_description = "This is a character created by my first mod.",
+        display_name = "第一个Mod角色",
+        short_description = "这是我第一个mod创建的角色。",
     })
 end)
 ```
@@ -68,8 +68,8 @@ end)
 MOD_MANAGER:AddMod(function(Api)
     Api:CopyCharacter("naysayer", {
         id = "my_character",
-        display_name = "First Mod Character",
-        short_description = "This is a character created by my first mod.",
+        display_name = "第一个Mod角色",
+        short_description = "这是我第一个mod创建的角色。",
 +       icon = DCEI.Texture("my_character_small"),
 +       icon_high_resolution = DCEI.Texture("my_character_large"),
     })
@@ -124,8 +124,8 @@ end)
 MOD_MANAGER:AddMod(function(Api)
     Api:CopyCharacter("naysayer", {
         id = "my_character",
-        display_name = "First Mod Character",
-        short_description = "This is a character created by my first mod.",
+        display_name = "第一个Mod角色",
+        short_description = "这是我第一个mod创建的角色。",
         icon = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
 +       unit = DCEI.Unit("COMBAT Unit First Mod Character"),
@@ -147,7 +147,7 @@ end)
 MOD_MANAGER:AddMod(function(Api)
 +   Api:RegisterMissile("my_power_rock", {
 +       id = "my_power_rock",
-+       display_name = "My Powerful Rock",
++       display_name = "我的强力石头",
 +       icon = DCEI.Texture("my_power_rock"),
 +       damage = function(attack_data, caster)
 +           return 200
@@ -155,8 +155,8 @@ MOD_MANAGER:AddMod(function(Api)
 +   })
     Api:CopyCharacter("naysayer", {
         id = "my_character",
-        display_name = "First Mod Character",
-        short_description = "This is a character created by my first mod.",
+        display_name = "第一个Mod角色",
+        short_description = "这是我第一个mod创建的角色。",
         icon = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
@@ -169,7 +169,7 @@ end)
 
 ```
 
-上面的脚本新加了一个叫"My Powerful Rock"的表情子弹，这个子弹拥有超高的伤害。游戏开始时角色的弹夹里我们放了两个这样的表情子弹。
+上面的脚本新加了一个叫`我的强力石头`的表情子弹，这个子弹拥有超高的伤害。游戏开始时角色的弹夹里我们放了两个这样的表情子弹。
 
 重启游戏就可以看到角色拥有了新的子弹：
 
@@ -215,7 +215,7 @@ end)
 ```lua
     Api:RegisterMissile("my_power_rock", {
         id = "my_power_rock",
-        display_name = "My Powerful Rock",
+        display_name = "我的强力石头",
         icon = DCEI.Texture("my_power_rock"),
 +       missile = DCEI.SimpleUnit("COMBAT Missile My Powerful Rock"),
         damage = function(attack_data, caster)
@@ -234,7 +234,7 @@ end)
 ```lua
     Api:RegisterMissile("my_power_rock", {
         id = "my_power_rock",
-        display_name = "My Powerful Rock",
+        display_name = "我的强力石头",
         icon = DCEI.Texture("my_power_rock"),
         missile = DCEI.SimpleUnit("COMBAT Missile My Powerful Rock"),
 +       sounds = {
@@ -257,8 +257,8 @@ end)
 ```lua
 +   Api:RegisterPerk("my_power_perk", {
 +       id = "my_power_perk",
-+       display_name = "My Powerful Perk",
-+       description = "Adds one My Powerful Rock.",
++       display_name = "强力能力",
++       description = "获得一块强力石头",
 +       icon = DCEI.Texture("my_power_rock"),
 +       perk_type = "missile",
 +       rarity = "legendary",
@@ -268,8 +268,8 @@ end)
 +   })
     Api:CopyCharacter("naysayer", {
         id = "my_character",
-        display_name = "First Mod Character",
-        short_description = "This is a character created by my first mod.",
+        display_name = "第一个Mod角色",
+        short_description = "这是我第一个mod创建的角色。",
         icon = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
@@ -305,8 +305,8 @@ end)
 ```lua
     Api:RegisterPerk("small_rock_on_power_rock", {
         id = "small_rock_on_power_rock",
-        display_name = "Rock in Rock",
-        description = "Throws a regular rock when My Powerful Rock hits its target.",
+        display_name = "石 中 石",
+        description = "当我的强力石头击中目标时，投掷一块普通石头",
         icon = DCEI.Texture("my_power_rock"),
         perk_type = "perk",
         rarity = "common",
@@ -350,8 +350,8 @@ end)
 ```lua
 +   Api:RegisterRelic("my_power_cookie", {
 +       id = "my_power_cookie",
-+       display_name = "Overpowered Cookie",
-+       description = "When hit by any emoji, gain 1 " .. Api.GameMechanicTags.TAG.attack .. ". Attack speed is reduced by 50%.",
++       display_name = "超能饼干",
++       description = "受到任何表情符号攻击时，获得1" .. Api.GameMechanicTags.TAG.attack .. "。攻击速度减半。",
 +       icon = DCEI.Texture("smh_cookie"),
 +       rarity = "permanent",
 +       modify_attributes = {
@@ -367,8 +367,8 @@ end)
 +   end)
     Api:CopyCharacter("naysayer", {
         id = "my_character",
-        display_name = "First Mod Character",
-        short_description = "This is a character created by my first mod.",
+        display_name = "第一个Mod角色",
+        short_description = "这是我第一个mod创建的角色。",
         icon = "my_character_small",
         icon_high_resolution = "my_character_large",
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
@@ -388,7 +388,7 @@ end)
 ```lua
     Api:RegisterBoss({
         id = "my_boss",
-        display_name = "My Boss",
+        display_name = "我的Boss",
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
         icon = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
@@ -406,32 +406,32 @@ end)
         lines = {
             battle_start = {
                 {
-                    "Hey, prepare to be crushed!",
-                    "You're no match for me!",
+                    "嘿，准备被碾压吧！",
+                    "你不是我的对手！",
                 }
             },
             on_start = {
                 {
-                    "Let the battle begin!",
-                    "Time to show you what I'm made of!",
+                    "让战斗开始吧！",
+                    "时候展示我的实力了！",
                 }
             },
             on_ultimate = {
                 {
-                    "Witness my ultimate power!",
-                    "Feel the wrath of my ultimate attack!",
+                    "见证我的终极力量！",
+                    "感受我的终极攻击之怒！",
                 }
             },
             on_win = {
                 {
-                    "Haha, victory is mine!",
-                    "You never stood a chance!",
+                    "哈哈，胜利是我的！",
+                    "你从未有过胜算！",
                 }
             },
             on_lose = {
                 {
-                    "I'll get my revenge next time!",
-                    "This is just a temporary setback!",
+                    "下次我会报仇的！",
+                    "这只是暂时的挫折！",
                 }
             },
         }
@@ -443,7 +443,7 @@ end)
 注册之后这个敌人并不会出现，我们还需要修改关卡的头目设置：
 
 ```lua
-    Api:SetCampaignBossPool({
+    Api:SetCampaignBossPool("my_character", {
         "miniboss_sad_toad",
         "miniboss_pop_kat",
         "miniboss_kideo",
@@ -466,24 +466,24 @@ end)
 ```lua
     Api:RegisterChoice({
         id = "my_choice",
-        display_name = "Dog",
+        display_name = "狗",
         image = "my_choice",
-        description = "A dog is running towards you and looks like it's going to bite you. What do you do?",
+        description = "一只狗向你奔来，看起来要咬你。你会怎么做？",
         options = {
             {
-                flavor = "run away",
+                flavor = "逃跑",
                 description = "+200 " .. Api.GameMechanicTags.TAG.health,
-                aftermath_narrative = "You escaped from the dog!",
-                aftermath_description = "You haven't run that fast in years and it feels great. +200 " .. Api.GameMechanicTags.TAG.health,
+                aftermath_narrative = "你逃离了狗！",
+                aftermath_description = "你多年来从未跑得这么快，感觉很棒。+200 " .. Api.GameMechanicTags.TAG.health,
                 modify_attributes = {
                     health_maximum = 200,
                 },
             },
             {
-                flavor = "throw a rock at it",
+                flavor = "扔石头",
                 description = "+1 " .. Api.GameMechanicTags.ATTACK_ICON.rock .. ", -100 " .. Api.GameMechanicTags.TAG.health,
-                aftermath_narrative = "You picked up a rock but the dog bit you before you could throw it.",
-                aftermath_description = "It hurts but at least you have a " .. Api.GameMechanicTags.ATTACK_ICON.rock .. " ready for the next dog encounter.",
+                aftermath_narrative = "你捡起了一块石头，但狗在你扔之前咬了你。",
+                aftermath_description = "很疼，但你觉得这个" .. Api.GameMechanicTags.ATTACK_ICON.rock .. "还挺趁手。",
                 modify_attributes = {
                     health_maximum = -100,
                 },
@@ -500,7 +500,7 @@ end)
 添加的事件会加到事件随机池里，这里为了方便展示我们直接修改随机池：
 
 ```lua
-    Api:SetChoicePool({
+    Api:SetChoicePool("my_character", {
         "my_choice",
     })
 ```
@@ -511,7 +511,7 @@ end)
 
 现在我们的模组所有的功能都有了，玩起来像这样：
 
-https://github.com/MemeMayhem/ModExamples/assets/56179274/0f095897-1041-469e-a72e-ba31aef7d7bd
+https://github.com/user-attachments/assets/b8b01a26-72b0-4e9a-bf72-cd92c0d5e513
 
 如果你在某一步需要问题，可以[下载我们做好的完整模组](../tree/main/Advanced-Mod1)来帮助检查错误在什么地方。
 
