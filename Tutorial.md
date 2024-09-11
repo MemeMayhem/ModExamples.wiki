@@ -323,7 +323,22 @@ Here we add a new perk that makes our "My Powerful Rock" even stronger with a be
 
 This new perk registers a Lua function for on-missile-impact events. When a power rock thrown by the character hits its target, the character will throw a regular rock.
 
-Don't forget to add this perk to the character's `perk_chains` to make it available in the random selection pool.
+Don't forget to add this perk to the character's `perk_chains` to make it available in the random selection pool:
+
+```lua
+        perk_chains = {
+            {
+                "my_power_perk",
++               "small_rock_on_power_rock",
+            },
+            {
+                "gain_attack",
+                "attack_quest",
+                "damage_to_health",
+                "flex_on_flex",
+            },
+        },
+```
 
 ## Add a relic
 

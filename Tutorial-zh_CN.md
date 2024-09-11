@@ -324,7 +324,22 @@ end)
 
 这个新的能力包注册了一个子弹命中的回调函数，每当我们新创建的子弹命中敌人时，会发射一个普通的石头。
 
-把这个能力包添加到角色的`perk_chains`里就可以在游戏中选择这个能力包了。
+把这个能力包添加到角色的`perk_chains`里就可以在游戏中选择这个能力包了:
+
+```lua
+        perk_chains = {
+            {
+                "my_power_perk",
++               "small_rock_on_power_rock",
+            },
+            {
+                "gain_attack",
+                "attack_quest",
+                "damage_to_health",
+                "flex_on_flex",
+            },
+        },
+```
 
 ## 添加抗压神器
 
