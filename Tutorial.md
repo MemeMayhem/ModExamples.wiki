@@ -76,6 +76,8 @@ MOD_MANAGER:AddMod(function(Api)
 end)
 ```
 
+Two image files are added: `my_character_small.png` and `my_character_large.png`. Note that file extensions are omitted when they are referenced in Lua.
+
 Restart the game and your character will now have a new look:
 
 ![New Character Look](images/tutorial_new_character_look.png)
@@ -86,7 +88,7 @@ However, if you start a battle, you will notice the character will still look th
 
 To customize the character's look in battle, we will need to add 2 JSON file at the path `additions\data\Unit.json` and `additions\data\Actor.json`:
 
-`additions\data\Unit.json`:
+The content of `additions\data\Unit.json`:
 
 ```json
 {
@@ -98,6 +100,8 @@ To customize the character's look in battle, we will need to add 2 JSON file at 
     }
 }
 ```
+
+The content of `additions\data\Actor.json`:
 
 ```json
 {

@@ -76,6 +76,8 @@ MOD_MANAGER:AddMod(function(Api)
 end)
 ```
 
+新增的两个图片文件是`my_character_small.png`和`my_character_large.png`。注意在脚本文件中引用时不要加文件后缀。
+
 重启游戏后这个角色的形象就更新了：
 
 ![New Character Look](images/tutorial_new_character_look-zh_CN.png)
@@ -86,7 +88,7 @@ end)
 
 要修改战斗时的角色游戏，你还需要增加两个JSON文件：
 
-`additions\data\Unit.json`:
+`additions\data\Unit.json`内容如下:
 
 ```json
 {
@@ -98,6 +100,8 @@ end)
     }
 }
 ```
+
+`additions\data\Unit.json`内容如下:
 
 ```json
 {
