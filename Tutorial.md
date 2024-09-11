@@ -433,7 +433,6 @@ To add a custom boss to your mod, register a new boss with the following change:
             },
         }
     })
-end)
 ```
 
 A boss is similar to a character and has many of the same attributes. For each boss, you also need to add some lines that will popup as text bubbles when the battle starts/ends. To make it simple, the same image from our mod character is used for the boss.
