@@ -495,7 +495,7 @@ end)
 
 https://github.com/MemeMayhem/ModExamples/assets/56179274/0f095897-1041-469e-a72e-ba31aef7d7bd
 
-如果你在某一步需要问题，可以[下载我们做好的完整模组](../tree/main/First%20Mod)来帮助检查错误在什么地方。
+如果你在某一步需要问题，可以[下载我们做好的完整模组](../tree/main/Advanced-Mod1)来帮助检查错误在什么地方。
 
 ## 发布到Steam创意工坊
 

@@ -496,7 +496,7 @@ https://github.com/MemeMayhem/ModExamples/assets/56179274/0f095897-1041-469e-a72
 
 Pretty nice, isn't it?
 
-If you encounter problems when following this guide, you can download [our completed tutorial mod](../tree/main/First%20Mod) and use it as a reference.
+If you encounter problems when following this guide, you can download [our completed tutorial mod](../tree/main/Advanced-Mod1) and use it as a reference.
 
 ## Publish to Steam workshop
 
