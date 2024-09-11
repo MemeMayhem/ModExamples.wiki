@@ -70,7 +70,7 @@ MOD_MANAGER:AddMod(function(Api)
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
-+       icon = DCEI.Texture("my_character_small"),
++       icon_low_resolution = DCEI.Texture("my_character_small"),
 +       icon_high_resolution = DCEI.Texture("my_character_large"),
     })
 end)
@@ -125,7 +125,7 @@ MOD_MANAGER:AddMod(function(Api)
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
-        icon = DCEI.Texture("my_character_small"),
+        icon_low_resolution = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
 +       unit = DCEI.Unit("COMBAT Unit First Mod Character"),
     })
@@ -156,7 +156,7 @@ MOD_MANAGER:AddMod(function(Api)
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
-        icon = DCEI.Texture("my_character_small"),
+        icon_low_resolution = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
 +       attack_ids = {
@@ -269,7 +269,7 @@ To create a new perk, add the following in the mod script:
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
-        icon = DCEI.Texture("my_character_small"),
+        icon_low_resolution = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
         attack_ids = {
@@ -368,7 +368,7 @@ The following code defines a relic and adds it to our character's initial relic 
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
-        icon = "my_character_small",
+        icon_low_resolution = "my_character_small",
         icon_high_resolution = "my_character_large",
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
 +       relics = {
@@ -512,7 +512,7 @@ Remember to customize the event details and options to fit your mod's theme and 
 
 Your mod now has everything. Let's check out how it plays:
 
-https://github.com/user-attachments/assets/d144f769-c0ac-48b0-b0e4-d44e7739d591
+https://github.com/user-attachments/assets/d42e0bb2-4fb0-4d5c-aae5-7117b9f933d8
 
 Pretty nice, isn't it?
 

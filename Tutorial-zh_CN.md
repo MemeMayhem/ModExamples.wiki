@@ -70,7 +70,7 @@ MOD_MANAGER:AddMod(function(Api)
         id = "my_character",
         display_name = "第一个Mod角色",
         short_description = "这是我第一个mod创建的角色。",
-+       icon = DCEI.Texture("my_character_small"),
++       icon_low_resolution = DCEI.Texture("my_character_small"),
 +       icon_high_resolution = DCEI.Texture("my_character_large"),
     })
 end)
@@ -126,7 +126,7 @@ MOD_MANAGER:AddMod(function(Api)
         id = "my_character",
         display_name = "第一个Mod角色",
         short_description = "这是我第一个mod创建的角色。",
-        icon = DCEI.Texture("my_character_small"),
+        icon_low_resolution = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
 +       unit = DCEI.Unit("COMBAT Unit First Mod Character"),
     })
@@ -157,7 +157,7 @@ MOD_MANAGER:AddMod(function(Api)
         id = "my_character",
         display_name = "第一个Mod角色",
         short_description = "这是我第一个mod创建的角色。",
-        icon = DCEI.Texture("my_character_small"),
+        icon_low_resolution = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
 +       attack_ids = {
@@ -270,7 +270,7 @@ end)
         id = "my_character",
         display_name = "第一个Mod角色",
         short_description = "这是我第一个mod创建的角色。",
-        icon = DCEI.Texture("my_character_small"),
+        icon_low_resolution = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
         attack_ids = {
@@ -369,7 +369,7 @@ end)
         id = "my_character",
         display_name = "第一个Mod角色",
         short_description = "这是我第一个mod创建的角色。",
-        icon = "my_character_small",
+        icon_low_resolution = "my_character_small",
         icon_high_resolution = "my_character_large",
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
 +       relics = {
@@ -380,6 +380,8 @@ end)
 拥有这个新神器的角色每次受到攻击都会增加1点力量（打败当前敌人后增量清零）。
 
 到这里我们的角色就基本完整了。
+
+![Overpowered Cookie](images/tutorial_my_power_cookie-zh_CN.png)
 
 ## 添加头目敌人
 
@@ -511,7 +513,7 @@ end)
 
 现在我们的模组所有的功能都有了，玩起来像这样：
 
-https://github.com/user-attachments/assets/b8b01a26-72b0-4e9a-bf72-cd92c0d5e513
+https://github.com/user-attachments/assets/c189aec0-ca8e-4482-b75c-0d229209a62c
 
 如果你在某一步需要问题，可以[下载我们做好的完整模组](../tree/main/Advanced-Mod1)来帮助检查错误在什么地方。
 
