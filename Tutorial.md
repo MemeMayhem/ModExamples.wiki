@@ -60,7 +60,7 @@ The character still looks and plays the same as "naysayer". Next, we will custom
 
 To customize the looks of your character, you need to add images to your mod.
 
-Under the mod folder, create an image folder at the path `additions\textures` and add image files to it. It recommended to only use lower-case letters and '_' for the file name. PNG and JPG files are supported.
+Under the mod folder, create an image folder at the path `additions\textures` and add image files to it. It's recommended to only use lower-case letters and '_' for the file name. PNG and JPG files are supported.
 
 Update the mod script to replace the character skin with these images:
 
