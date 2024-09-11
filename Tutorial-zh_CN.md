@@ -1,0 +1,516 @@
+这个教程教你如何一步步做出自己的超级键盘侠模组。
+
+## 创建模组
+
+每个超级键盘侠的模组都存在一个文件目录下面。这个目录包括了模组所有的数据、图像和脚本文件。要创建一个新模组，先找到本地模组的存储目录`%USERPROFILE%\AppData\LocalLow\Cr3 Studio\Meme Mayhem\Mods`，然后在下面创建一个新文件目录。如果`Mods`目录不存在，可以手动创建。
+
+这个教程里我们的新模组就叫`First Mod`，所以我们给新创建的文件目录也叫这个名字。创建好目录之后在再添加一个`manifest.json`文本文件，内容如下：
+
+```
+{
+    "name": "First Mod",
+    "description": "This is our first Meme Mayhem Mod."
+}
+```
+
+给你的模组做一张封面图，存放在模组目录下，文件名是`thumbnail.png`。模组上传到Steam创意工坊之后，这张将成为你的模组在Steam页面上的封面图。
+
+创建好这两个文件之后目录结构如下：
+
+```
+Meme Mayhem\Mods
+  + First Mod
+    + manifest.json
+    + thumbnail.png
+```
+
+这样这个模组就可以在游戏里加载了。现在这个模组还没有任何功能，在接下来的步骤里我们会一一加上。
+
+重启游戏后按`Ctrl + F8`打开模组管理界面。如果模组有被加载，界面上会有一行显示`First Mod`和一些可以进行的操作。点击"查看文件"可以打开模组目录。
+
+![Mod Manager UI](images/tutorial_mod_manager-zh_CN.png)
+
+如果你的模组没有出现在模组管理界面，点击"打开本地模组目录"然后看看新建的模组是不是在打开的目录下面。改完模组目录结构后需要重启游戏来重新加载模组。
+
+## 添加角色
+
+模组通过脚本来实现功能。超级键盘侠使用Lua脚本语言，模组的全部功能也都需要用Lua脚本来实现。
+
+打开模组目录，创建一个路径是`additions\scripts\Trigger.lua.txt`的文本文件：
+
+```lua
+MOD_MANAGER:AddMod(function(Api)
+    Api:CopyCharacter("naysayer", {
+        id = "my_character",
+        display_name = "First Mod Character",
+        short_description = "This is a character created by my first mod.",
+    })
+end)
+```
+
+上面的脚本调用`MOD_MANAGER:AddMod`来注册模组，然后在创建了一个新的角色。这个新角色从游戏本体的"naysayer"拷贝生成，这里我们只修改了角色的名字。
+
+重启游戏，然后点击"玩Mod"，之后我们就可以看见新创建的角色了。
+
+![First Mod Character](images/tutorial_first_mod_character-zh_CN.png)
+
+虽然名字变了，但是角色的样子与玩法与游戏本体角色并没有区别。下面我们会一步步完善这个角色。
+
+## 更换角色形象
+
+模组可以添加图片文件来修改角色形象。
+
+打开模组目录，创建一个目录`additions\textures`，然后把角色要用的图片放进去。图片名最好只包含英文小写字母和下划线。文件类型支持PNG和JPG。
+
+放好图片后更新一下模组脚本，添加下面的内容：
+
+```lua
+MOD_MANAGER:AddMod(function(Api)
+    Api:CopyCharacter("naysayer", {
+        id = "my_character",
+        display_name = "First Mod Character",
+        short_description = "This is a character created by my first mod.",
++       icon = DCEI.Texture("my_character_small"),
++       icon_high_resolution = DCEI.Texture("my_character_large"),
+    })
+end)
+```
+
+重启游戏后这个角色的形象就更新了：
+
+![New Character Look](images/tutorial_new_character_look-zh_CN.png)
+
+如果开始战斗，你就会发现战斗界面的角色形象还是和原来的一样：
+
+![alt text](images/tutorial_old_character_look-zh_CN.png)
+
+要修改战斗时的角色游戏，你还需要增加两个JSON文件：
+
+`additions\data\Unit.json`:
+
+```json
+{
+    "units": {
+        "COMBAT Unit First Mod Character":
+        {
+            "baseUnit": "_COMBAT Missile"
+        }
+    }
+}
+```
+
+```json
+{
+    "actors": {
+        "COMBAT Unit First Mod Character" : {
+            "parent": "COMBAT Unit Boss Naysayer",
+            "unitActor": {
+                "resource": {
+                    "name": "my_character_large"
+                }
+            }
+        }
+    }
+}
+```
+
+然后修改模组脚本：
+
+```lua
+MOD_MANAGER:AddMod(function(Api)
+    Api:CopyCharacter("naysayer", {
+        id = "my_character",
+        display_name = "First Mod Character",
+        short_description = "This is a character created by my first mod.",
+        icon = DCEI.Texture("my_character_small"),
+        icon_high_resolution = DCEI.Texture("my_character_large"),
++       unit = DCEI.Unit("COMBAT Unit First Mod Character"),
+    })
+end)
+```
+
+改完再进战斗角色形象就更新了：
+
+![New Character Battle](images/tutorial_new_character_battle-zh_CN.png)
+
+## 添加表情子弹
+
+超级键盘侠里表情就是子弹。接下来我们给新创的角色加一个自己特有的表情子弹。
+
+往`additions\textures`添加想要用的表情图片，然后在模组脚本里注册新表情：
+
+```lua
+MOD_MANAGER:AddMod(function(Api)
++   Api:RegisterMissile("my_power_rock", {
++       id = "my_power_rock",
++       display_name = "My Powerful Rock",
++       icon = DCEI.Texture("my_power_rock"),
++       damage = function(attack_data, caster)
++           return 200
++       end
++   })
+    Api:CopyCharacter("naysayer", {
+        id = "my_character",
+        display_name = "First Mod Character",
+        short_description = "This is a character created by my first mod.",
+        icon = DCEI.Texture("my_character_small"),
+        icon_high_resolution = DCEI.Texture("my_character_large"),
+        unit = DCEI.Unit("COMBAT Unit First Mod Character"),
++       attack_ids = {
++           "my_power_rock",
++           "my_power_rock",
++       },
+    })
+end)
+
+```
+
+上面的脚本新加了一个叫"My Powerful Rock"的表情子弹，这个子弹拥有超高的伤害。游戏开始时角色的弹夹里我们放了两个这样的表情子弹。
+
+重启游戏就可以看到角色拥有了新的子弹：
+
+![My Power Rock](images/tutorial_my_power_rock-zh_CN.png)
+
+但是战斗中发射的子弹还是原来的小石头。和角色一样，我们也需要修改`additions/data/Unit.json`和`additions/data/Actor.json`来修改子弹在战斗中的形象。
+
+`additions/data/Unit.json`:
+
+```json
+{
+    "units": {
++       "COMBAT Missile My Powerful Rock":
++       {
++           "baseUnit": "_COMBAT Missile"
++       },
+        "COMBAT Unit First Mod Character":
+        {
+            "baseUnit": "_COMBAT Missile"
+        }
+    }
+}
+```
+
+`additions/data/Actor.json`:
+
+```json
+    "actors": {
++       "COMBAT Missile My Powerful Rock": {
++           "parent": "_COMBAT Missile Simple",
++           "unitActor": {
++               "resource": {
++                   "name": "my_power_rock"
++               },
++               "modelScale": 2
++           }
++       },
+        "COMBAT Unit First Mod Character" : {
+```
+
+改完还是需要在脚本里引用：
+
+```lua
+    Api:RegisterMissile("my_power_rock", {
+        id = "my_power_rock",
+        display_name = "My Powerful Rock",
+        icon = DCEI.Texture("my_power_rock"),
++       missile = DCEI.SimpleUnit("COMBAT Missile My Powerful Rock"),
+        damage = function(attack_data, caster)
+            return 100
+        end
+    })
+```
+
+然后我们就能用大石头砸对手了：
+
+![Big Black Rock](images/tutorial_big_black_rock-zh_CN.png)
+
+我们还可以给子弹添加音效。加一个.wav文件到`additions\sounds`然后在脚本里引用就行：
+
+
+```lua
+    Api:RegisterMissile("my_power_rock", {
+        id = "my_power_rock",
+        display_name = "My Powerful Rock",
+        icon = DCEI.Texture("my_power_rock"),
+        missile = DCEI.SimpleUnit("COMBAT Missile My Powerful Rock"),
++       sounds = {
++           DCEI.Sound("my_power_rock_hit")
++       },
+        damage = function(attack_data, caster)
+            return 200
+        end
+    })
+```
+
+新的子弹虽然伤害高，但是数量固定也不受其他属性加成。要想在游戏里走得更远，还需要加能力包和抗压神器和子弹配合。
+
+## 添加能力包
+
+超级键盘侠里每打败一个敌人就可以从3个随机选项里选一个能力包。如果我们想在游戏过程中获取更多的"My Powerful Rock"，需要添加一个相应的能力包。
+
+在模组脚本里添加新的能力包：
+
+```lua
++   Api:RegisterPerk("my_power_perk", {
++       id = "my_power_perk",
++       display_name = "My Powerful Perk",
++       description = "Adds one My Powerful Rock.",
++       icon = DCEI.Texture("my_power_rock"),
++       perk_type = "missile",
++       rarity = "legendary",
++       attacks = {
++           my_power_rock = 1,
++       },
++   })
+    Api:CopyCharacter("naysayer", {
+        id = "my_character",
+        display_name = "First Mod Character",
+        short_description = "This is a character created by my first mod.",
+        icon = DCEI.Texture("my_character_small"),
+        icon_high_resolution = DCEI.Texture("my_character_large"),
+        unit = DCEI.Unit("COMBAT Unit First Mod Character"),
+        attack_ids = {
+            "my_power_rock",
+            "my_power_rock",
+        },
++       perk_chains = {
++           {
++               "my_power_perk",
++           },
++           {
++               "gain_attack",
++               "attack_quest",
++               "damage_to_health",
++               "flex_on_flex",
++           },
++       },
+```
+
+上面除了新加的能力包，我们还添加了一些游戏本身就有的。一个角色至少要有4个可选能力包，如果少于游戏里同时展示的数目，可能会导致游戏出错。一般一个角色会有很多可选能力包。这里我们为了简单只加了这几个。所有游戏本体的能力包都可以在这里使用。
+
+重开游戏后就能选我们新加的能力包了：
+
+![My Powerful Perk](images/tutorial_my_powerful_perk-zh_CN.png)
+
+## 能力包效果
+
+除了增加角色的基本属性和添加表情子弹，能力包还可以通过脚本函数来实现各种特殊效果。
+
+这里我们创建了一个新的能力包，并给予它一个特殊效果：
+
+```lua
+    Api:RegisterPerk("small_rock_on_power_rock", {
+        id = "small_rock_on_power_rock",
+        display_name = "Rock in Rock",
+        description = "Throws a regular rock when My Powerful Rock hits its target.",
+        icon = DCEI.Texture("my_power_rock"),
+        perk_type = "perk",
+        rarity = "common",
+    }, function(combat_unit)
+        local name = "small_rock_on_power_rock"
+        combat_unit.Attack:RegisterOnMissileImpactCallback(name, function(level, attack_data, caster, target)
+            if attack_data.missile_id == "my_power_rock" then
+                for i = 1, level do
+                    combat_unit.Attack:NewMissileAttack(target, "attack_rock")
+                end
+            end
+        end)
+    end)
+```
+
+这个新的能力包注册了一个子弹命中的回调函数，每当我们新创建的子弹命中敌人时，会发射一个普通的石头。
+
+把这个能力包添加到角色的`perk_chains`里就可以在游戏中选择这个能力包了。
+
+## 添加抗压神器
+
+抗压神器和能力包非常类似，主要不同在于获取方式不一样。抗压神器一般是角色自带或者打败精英敌人和获取。
+
+下面的脚本创建了一个新的抗压神器，然后加给了我们的新角色：
+
+```lua
++   Api:RegisterRelic("my_power_cookie", {
++       id = "my_power_cookie",
++       display_name = "Overpowered Cookie",
++       description = "When hit by any emoji, gain 1 " .. Api.GameMechanicTags.TAG.attack .. ". Attack speed is reduced by 50%.",
++       icon = DCEI.Texture("smh_cookie"),
++       rarity = "permanent",
++       modify_attributes = {
++           attack_speed = -0.5,
++       },
++   }, function(combat_unit)
++       local name = "my_power_cookie"
++       combat_unit.Attack:RegisterOnMissileHitCallback(name, function(level, attack_data, caster, target)
++           for i = 1, level do
++               combat_unit:ModifyAttribute("attack", 1, false)
++           end
++       end)
++   end)
+    Api:CopyCharacter("naysayer", {
+        id = "my_character",
+        display_name = "First Mod Character",
+        short_description = "This is a character created by my first mod.",
+        icon = "my_character_small",
+        icon_high_resolution = "my_character_large",
+        unit = DCEI.Unit("COMBAT Unit First Mod Character"),
++       relics = {
++           "my_power_cookie",
++       },
+```
+
+拥有这个新神器的角色每次受到攻击都会增加1点力量（打败当前敌人后增量清零）。
+
+到这里我们的角色就基本完整了。
+
+## 添加头目敌人
+
+添加一个头目敌人和添加一个角色比较类似，只需要在脚本里添加：
+
+```lua
+    Api:RegisterBoss({
+        id = "my_boss",
+        display_name = "My Boss",
+        unit = DCEI.Unit("COMBAT Unit First Mod Character"),
+        icon = DCEI.Texture("my_character_small"),
+        icon_high_resolution = DCEI.Texture("my_character_large"),
+        cosmetic_data = {
+            ultimate_id = "ultimate_basketball",
+        },
+        attributes = {
+            health_maximum = 10000,
+            attack = 40
+        },
+        perks = {
+            attack_rock = 30,
+            attack_speed = 2,
+        },
+        lines = {
+            battle_start = {
+                {
+                    "Hey, prepare to be crushed!",
+                    "You're no match for me!",
+                }
+            },
+            on_start = {
+                {
+                    "Let the battle begin!",
+                    "Time to show you what I'm made of!",
+                }
+            },
+            on_ultimate = {
+                {
+                    "Witness my ultimate power!",
+                    "Feel the wrath of my ultimate attack!",
+                }
+            },
+            on_win = {
+                {
+                    "Haha, victory is mine!",
+                    "You never stood a chance!",
+                }
+            },
+            on_lose = {
+                {
+                    "I'll get my revenge next time!",
+                    "This is just a temporary setback!",
+                }
+            },
+        }
+    })
+end)
+```
+
+除了一些角色也有的基本属性，敌人还有一些垃圾话可以配置。这里我们为了简单直接复用了和新建角色一样的图片素材。如果要让这个敌人长得不一样，参考角色形象的部分修改就可以了。
+
+注册之后这个敌人并不会出现，我们还需要修改关卡的头目设置：
+
+```lua
+    Api:SetCampaignBossPool({
+        "miniboss_sad_toad",
+        "miniboss_pop_kat",
+        "miniboss_kideo",
+        "miniboss_stone",
+        "miniboss_zuck",
+        "my_boss",
+    })
+```
+
+**注意这里必须指定6个头目，不能多也不能少。** 前5个我们复用了现有的，最后一个是我们新加的。
+
+重启游戏后就可以和我们的自建头目用表情战斗了：
+
+![My Boss](images/tutorial_my_boss-zh_CN.png)
+
+## 添加选择事件
+
+游戏中的随机选择事件也可以修改。下面的代码添加了一个新的随机事件：
+
+```lua
+    Api:RegisterChoice({
+        id = "my_choice",
+        display_name = "Dog",
+        image = "my_choice",
+        description = "A dog is running towards you and looks like it's going to bite you. What do you do?",
+        options = {
+            {
+                flavor = "run away",
+                description = "+200 " .. Api.GameMechanicTags.TAG.health,
+                aftermath_narrative = "You escaped from the dog!",
+                aftermath_description = "You haven't run that fast in years and it feels great. +200 " .. Api.GameMechanicTags.TAG.health,
+                modify_attributes = {
+                    health_maximum = 200,
+                },
+            },
+            {
+                flavor = "throw a rock at it",
+                description = "+1 " .. Api.GameMechanicTags.ATTACK_ICON.rock .. ", -100 " .. Api.GameMechanicTags.TAG.health,
+                aftermath_narrative = "You picked up a rock but the dog bit you before you could throw it.",
+                aftermath_description = "It hurts but at least you have a " .. Api.GameMechanicTags.ATTACK_ICON.rock .. " ready for the next dog encounter.",
+                modify_attributes = {
+                    health_maximum = -100,
+                },
+                gain_relics = {
+                    single_rock = 1,
+                },
+            }
+        }
+    })
+```
+
+随机事件可以修改角色属性，也可以给于角色挤压神器，也可以同时都有。
+
+添加的事件会加到事件随机池里，这里为了方便展示我们直接修改随机池：
+
+```lua
+    Api:SetChoicePool({
+        "my_choice",
+    })
+```
+
+重启游戏再打到某些关卡就可以触发这个自定的事件了。
+
+## 完整版本
+
+现在我们的模组所有的功能都有了，玩起来像这样：
+
+https://github.com/MemeMayhem/ModExamples/assets/56179274/0f095897-1041-469e-a72e-ba31aef7d7bd
+
+如果你在某一步需要问题，可以[下载我们做好的完整模组](../tree/main/First%20Mod)来帮助检查错误在什么地方。
+
+## 发布到Steam创意工坊
+
+做好模组之后就可以发布到Steam创意工坊和其他玩家分享了：
+
+1. 在游戏里按"Ctrl + F8"打开模组管理界面。
+2. 找到你要发布的模组，点击对应的"上传到![Steam](images/steam.png)"按钮。
+3. 游戏会弹出一个填写更新说明的界面，可以不填。
+4. 点击更新说明窗口的"开始上传"按钮。
+5. 上传完成后Steam会生成一个唯一的标识ID，游戏会把这个ID存在`manifest.json`文件里。
+6. 上传之后要注意保存`manifest.json`文件，里面的标识ID在之后的更新都需要用到。
+7. 当`manifest.json`文件有标识ID后，模组管理界面会出现一个"在![Steam](images/steam.png)查看"的按钮，点击可以在Steam中访问模组页面。
+8. 你可以在Steam模组页面给模组添加更多的图片。
+9. 最后你可以在Steam模组页面把模组的可见性设置为公开，这样其他人就可以使用这个模组了。
+
+## 更多模组信息
+
+这个教程只包括了超级键盘侠模组的最基本用法。更多模组用法可以参考我们提供的[模组样例](https://github.com/MemeMayhem/ModExamples)。如果你在做模组的过程中遇到任何问题，可以[在github上提问](https://github.com/MemeMayhem/ModExamples/issues)。
