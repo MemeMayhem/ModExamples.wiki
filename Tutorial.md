@@ -378,6 +378,8 @@ The following code defines a relic and adds it to our character's initial relic 
 
 With emojis, perks, and relics, we now have a complete (albeit simple) character.
 
+![Overpowered Cookie](images/tutorial_my_power_cookie.png)
+
 ## Add a boss
 
 To add a custom boss to your mod, register a new boss with the following change:
@@ -440,7 +442,7 @@ A boss is similar to a character and has many of the same attributes. For each b
 The registered boss won't appear in the campaign yet. We need to update the campaign boss list to include our custom boss:
 
 ```lua
-    Api:SetCampaignBossPool({
+    Api:SetCampaignBossPool("my_character", {
         "miniboss_sad_toad",
         "miniboss_pop_kat",
         "miniboss_kideo",
@@ -497,7 +499,7 @@ This code registers a new choice event with two options. Each option has a flavo
 Once you have added the event, you can include it in your campaign by updating the campaign event list:
 
 ```lua
-    Api:SetChoicePool({
+    Api:SetChoicePool("my_character", {
         "my_choice",
     })
 ```
@@ -510,7 +512,7 @@ Remember to customize the event details and options to fit your mod's theme and 
 
 Your mod now has everything. Let's check out how it plays:
 
-https://github.com/MemeMayhem/ModExamples/assets/56179274/0f095897-1041-469e-a72e-ba31aef7d7bd
+https://github.com/user-attachments/assets/0473913c-4028-4add-85ed-36b90c70f46f
 
 Pretty nice, isn't it?
 
