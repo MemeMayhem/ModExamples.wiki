@@ -512,7 +512,7 @@ Remember to customize the event details and options to fit your mod's theme and 
 
 Your mod now has everything. Let's check out how it plays:
 
-https://github.com/user-attachments/assets/0473913c-4028-4add-85ed-36b90c70f46f
+https://github.com/user-attachments/assets/d144f769-c0ac-48b0-b0e4-d44e7739d591
 
 Pretty nice, isn't it?
 
