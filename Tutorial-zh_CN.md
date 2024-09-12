@@ -470,13 +470,13 @@ end)
 
 ## 添加选择事件
 
-游戏中的随机选择事件也可以修改。下面的代码添加了一个新的随机事件：
+游戏中的随机选择事件也可以修改。往`additions\textures`添加想要用的表情图片`my_choice_dog.png`，然后用下面的代码添加一个新的随机事件：
 
 ```lua
     Api:RegisterChoice({
         id = "my_choice",
         display_name = "狗",
-        image = "my_choice",
+        image = DCEI.Texture("my_choice_dog"),
         description = "一只狗向你奔来，看起来要咬你。你会怎么做？",
         options = {
             {
