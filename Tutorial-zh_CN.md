@@ -374,10 +374,9 @@ end)
         id = "my_character",
         display_name = "第一个Mod角色",
         short_description = "这是我第一个mod创建的角色。",
-        icon = "my_character_small",
+        icon = DCEI.Texture("my_character_small"),
         icon_low_resolution = DCEI.Texture("my_character_small"),
-        icon_low_resolution = "my_character_small",
-        icon_high_resolution = "my_character_large",
+        icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
 +       relics = {
 +           "my_power_cookie",

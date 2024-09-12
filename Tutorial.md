@@ -70,6 +70,7 @@ MOD_MANAGER:AddMod(function(Api)
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
++       icon = DCEI.Texture("my_character_small"),
 +       icon_low_resolution = DCEI.Texture("my_character_small"),
 +       icon_high_resolution = DCEI.Texture("my_character_large"),
     })
@@ -107,11 +108,12 @@ The content of `additions\data\Actor.json`:
 {
     "actors": {
         "COMBAT Unit First Mod Character" : {
-            "parent": "COMBAT Unit Boss Naysayer",
+            "parent": "_COMBAT Unit Mob",
             "unitActor": {
                 "resource": {
                     "name": "my_character_large"
-                }
+                },
+                "modelScale": 0.5
             }
         }
     }
@@ -125,6 +127,7 @@ MOD_MANAGER:AddMod(function(Api)
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
+        icon = DCEI.Texture("my_character_small"),
         icon_low_resolution = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
 +       unit = DCEI.Unit("COMBAT Unit First Mod Character"),
@@ -140,7 +143,7 @@ Now the character in battle will also have the new look:
 
 In Meme Mayhem, a character's primary weapon is emojis. You can add emojis to give your character special attacks.
 
-Add image files for your emoji to `additions\textures` and update the mod script to register the new emoji:
+Add an image file `my_power_rock.png` for your emoji to `additions\textures` and update the mod script to register the new emoji:
 
 ```lua
 MOD_MANAGER:AddMod(function(Api)
@@ -156,6 +159,7 @@ MOD_MANAGER:AddMod(function(Api)
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
+        icon = DCEI.Texture("my_character_small"),
         icon_low_resolution = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
@@ -269,6 +273,7 @@ To create a new perk, add the following in the mod script:
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
+        icon = DCEI.Texture("my_character_small"),
         icon_low_resolution = DCEI.Texture("my_character_small"),
         icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
@@ -368,8 +373,9 @@ The following code defines a relic and adds it to our character's initial relic 
         id = "my_character",
         display_name = "First Mod Character",
         short_description = "This is a character created by my first mod.",
-        icon_low_resolution = "my_character_small",
-        icon_high_resolution = "my_character_large",
+        icon = DCEI.Texture("my_character_small"),
+        icon_low_resolution = DCEI.Texture("my_character_small"),
+        icon_high_resolution = DCEI.Texture("my_character_large"),
         unit = DCEI.Unit("COMBAT Unit First Mod Character"),
 +       relics = {
 +           "my_power_cookie",
