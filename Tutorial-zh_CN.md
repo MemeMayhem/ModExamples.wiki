@@ -144,7 +144,7 @@ end)
 
 超级键盘侠里表情就是子弹。接下来我们给新创的角色加一个自己特有的表情子弹。
 
-往`additions\textures`添加想要用的表情图片，然后在模组脚本里注册新表情：
+往`additions\textures`添加想要用的表情图片`my_power_rock.png`，然后在模组脚本里注册新表情：
 
 ```lua
 MOD_MANAGER:AddMod(function(Api)
@@ -232,7 +232,7 @@ end)
 
 ![Big Black Rock](images/tutorial_big_black_rock-zh_CN.png)
 
-我们还可以给子弹添加音效。加一个.wav文件到`additions\sounds`然后在脚本里引用就行：
+我们还可以给子弹添加音效。加一个`my_power_rock_hit.wav`文件到`additions\sounds`然后在脚本里引用就行：
 
 
 ```lua
