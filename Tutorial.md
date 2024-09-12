@@ -1,3 +1,5 @@
+[中文版](https://github.com/MemeMayhem/ModExamples/wiki/Tutorial-zh_CN)
+
 This is a step-by-step guide to help you create your first Meme Mayhem mod.
 
 ## Create a mod
