@@ -451,7 +451,7 @@ The registered boss won't appear in the campaign yet. We need to update the camp
 
 ```lua
     Api:SetCampaignBossPool("my_character", {
-        "miniboss_sad_toad",
+        "my_boss",
         "miniboss_pop_kat",
         "miniboss_kideo",
         "miniboss_stone",
@@ -460,7 +460,7 @@ The registered boss won't appear in the campaign yet. We need to update the camp
     })
 ```
 
-**Here you need to specify exactly 6 bosses**. We reuse existing bosses for the first 5 and our custom boss is the last.
+**Here you need to specify exactly 6 bosses**. We reuse existing bosses for the middle 4 and our custom boss is the first and last.
 
 Restart the game and you will be able to fight against your custom boss.
 
@@ -468,13 +468,13 @@ Restart the game and you will be able to fight against your custom boss.
 
 ## Add a choice event
 
-Events randomly happen from time to time in a game run. You can add custom events:
+Events randomly happen from time to time in a game run. You need to add an image `my_choice_dog.png` to `additions/textures`, then can add custom events:
 
 ```lua
     Api:RegisterChoice({
         id = "my_choice",
         display_name = "Dog",
-        image = "my_choice",
+        image = DCEI.Texture("my_choice_dog"),
         description = "A dog is running towards you and looks like it's going to bite you. What do you do?",
         options = {
             {
