@@ -10,7 +10,7 @@ To play Meme Mayhem mods, go to Meme Mayhem Steam page and navigate to the Works
 
 ## Create Mods
 
-To create Meme Mayhem mods, follow our [modding tutorial](./Tutorial) to create and publish your first mod.
+To create Meme Mayhem mods, follow our [modding tutorial](./Tutorial) ([中文版](./Tutorial-zh_CN)) to create and publish your first mod.
 
 Once you get a hold of the modding basics, check out our [mod examples](https://github.com/MemeMayhem/ModExamples) to find out what more you can do with mods.
 
