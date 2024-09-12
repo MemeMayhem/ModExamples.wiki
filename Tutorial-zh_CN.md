@@ -102,13 +102,13 @@ end)
 }
 ```
 
-`additions\data\Unit.json`内容如下:
+`additions\data\Actor.json`内容如下:
 
 ```json
 {
     "actors": {
         "COMBAT Unit First Mod Character" : {
-            "parent": "COMBAT Unit Boss Naysayer",
+            "parent": "_COMBAT Unit Mob",
             "unitActor": {
                 "resource": {
                     "name": "my_character_large"
