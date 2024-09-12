@@ -112,7 +112,8 @@ end)
             "unitActor": {
                 "resource": {
                     "name": "my_character_large"
-                }
+                },
+                "modelScale": 0.5
             }
         }
     }
