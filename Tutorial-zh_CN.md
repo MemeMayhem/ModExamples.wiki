@@ -453,7 +453,7 @@ end)
 
 ```lua
     Api:SetCampaignBossPool("my_character", {
-        "miniboss_sad_toad",
+        "my_boss",
         "miniboss_pop_kat",
         "miniboss_kideo",
         "miniboss_stone",
@@ -462,7 +462,7 @@ end)
     })
 ```
 
-**注意这里必须指定6个头目，不能多也不能少。** 前5个我们复用了现有的，最后一个是我们新加的。
+**注意这里必须指定6个头目，不能多也不能少。** 中间4个我们复用了现有的，第一个和最后一个是我们新加的。
 
 重启游戏后就可以和我们的自建头目用表情战斗了：
 
