@@ -545,4 +545,4 @@ https://github.com/user-attachments/assets/c189aec0-ca8e-4482-b75c-0d229209a62c
 
 ## 更多模组信息
 
-这个教程只包括了超级键盘侠模组的最基本用法。更多模组用法可以参考我们提供的[模组样例](https://github.com/MemeMayhem/ModExamples)。如果你在做模组的过程中遇到任何问题，可以[在github上提问](https://github.com/MemeMayhem/ModExamples/issues)。
+这个教程只包括了超级键盘侠模组的最基本用法。更多模组用法可以参考我们提供的[模组样例](..)。如果你在做模组的过程中遇到任何问题，可以[提问](../issues)。
