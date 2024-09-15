@@ -174,7 +174,7 @@ end)
 
 ```
 
-The updated mod script introduces a new emoji named "My Powerful Rock", which inflicts significant damage per hit. This emoji is also set as the default in the starting emoji collection for our mod character.
+The updated mod script introduces a new emoji named "My Powerful Rock", which inflicts significant damage per hit. This emoji is also set as the default in the starting emoji collection for our mod character. You can find a list of all available emoji missiles here: [Missiles](./Missiles)
 
 Restart the game and play the mod character:
 
@@ -296,7 +296,7 @@ To create a new perk, add the following in the mod script:
 +       },
 ```
 
-Note that you need to add at least 4 perks for the character or the game won't work. Usually you want to have way more to enable different strategies.
+Note that you need to add at least 4 perks for the character or the game won't work. Usually you want to have way more to enable different strategies. A complete list of built-in perks can be found at [Perks](./Perks).
 
 Now you will be able to add more "My Powerful Rock" by selecting "My Powerful Perk":
 
@@ -384,6 +384,8 @@ The following code defines a relic and adds it to our character's initial relic 
 +       },
 ```
 
+A complete list of built-in relics can be found at [Relics](./Relics).
+
 With emojis, perks, and relics, we now have a complete (albeit simple) character.
 
 ![Overpowered Cookie](images/tutorial_my_power_cookie.png)
@@ -460,7 +462,7 @@ The registered boss won't appear in the campaign yet. We need to update the camp
     })
 ```
 
-**Here you need to specify exactly 6 bosses**. We reuse existing bosses for the middle 4 and our custom boss is the first and last.
+**Here you need to specify exactly 6 bosses**. We reuse existing bosses for the middle 4 and our custom boss is the first and last. A complete list of built-in bosses can be found at [Bosses](./Bosses).
 
 Restart the game and you will be able to fight against your custom boss.
 
@@ -515,6 +517,8 @@ Once you have added the event, you can include it in your campaign by updating t
 Restart the game and the event will be randomly triggered during the campaign.
 
 Remember to customize the event details and options to fit your mod's theme and gameplay.
+
+A complete list of built-in choices can be found at [Chocies](./Choices).
 
 ## Put everything together
 
