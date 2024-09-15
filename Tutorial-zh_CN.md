@@ -1,4 +1,4 @@
-[English Version](https://github.com/MemeMayhem/ModExamples/wiki/Tutorial)
+[English Version](./Tutorial)
 
 这个教程教你如何一步步做出自己的超级键盘侠模组。
 

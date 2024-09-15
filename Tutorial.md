@@ -1,4 +1,4 @@
-[中文版](https://github.com/MemeMayhem/ModExamples/wiki/Tutorial-zh_CN)
+[中文版](./Tutorial-zh_CN)
 
 This is a step-by-step guide to help you create your first Meme Mayhem mod.
 
@@ -548,4 +548,4 @@ Congratulations! Your mod is now published on the Steam Workshop and available f
 
 ## Learn More about Meme Mayhem Modding
 
-This tutorial only covers the modding basics to create a functional mod. If you encounter problems when creating your own mod, feel free to ask questions by [opening github issues](https://github.com/MemeMayhem/ModExamples/issues).
+This tutorial only covers the modding basics to create a functional mod. If you encounter problems when creating your own mod, feel free to ask questions by [opening issues](../issues).
