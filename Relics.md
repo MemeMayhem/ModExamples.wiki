@@ -160,38 +160,77 @@ id: bag_of_milk | rarity: epic | display_name: Bag of Milk
 id: bag_of_tomato | rarity: epic | display_name: Bag of Tomato
 id: bag_of_redtea | rarity: epic | display_name: Bag of Red Tea
 Combos:
-id: left_elbow | display_name: Left Armstrong | formula: lefthand + bag_of_flex + linked_paperclips
-id: daqianlu | display_name: <i>Book of Austerity</i> | formula: naked_run + pin
-id: onlyfans_fans | display_name: Onlyfans Fans | formula: love_face + credit_card
+id: right_elbow | display_name: Right Armstrong | formula: righthand + attack_speed_quest + bag_of_flex
 id: lucky_cat | display_name: Lucky Cat | formula: cat + red_envelop
-id: hungry_glove | display_name: Creeping Hunger | formula: rice_ball + gloves + drooling_face
-id: celebration_on_start | display_name: Celebration Before Start | formula: the_finger + halftime_champagne
-id: kelpie | display_name: Kelpie | formula: horse + blue_fish
+id: windows_xp | display_name: Retro Window | formula: walking_octopus + window
+id: paradox_warlock | display_name: Paradox Warlock | formula: blackhole + piggy
+id: broccoli_devil | display_name: Broccoli Devil | formula: broccoli + devil_face
 id: apple_phone | display_name: Apple Phone | formula: uphone + apple
-id: windows_xp | display_name: Retro Window | formula: window + walking_octopus
+id: walking_octopus | display_name: Walking Octopus | formula: high_heel + purple_fish
+id: celebration_on_start | display_name: Celebration Before Start | formula: halftime_champagne + the_finger
 id: happy_face | display_name: Happy Face | formula: fast_food + drooling_face
-id: old_chicken | display_name: Slowly Bored | formula: bored_face + turtle
-id: super_hot_dog | display_name: Super Hot Dog | formula: dog + pepper
-id: good_fruit | display_name: Good Fruit | formula: good_poo + aggresive_face + poison_apple
-id: fuxi | display_name: Fu Xi | formula: foot_print + super_bomb
-id: death_finger | display_name: Death Finger | formula: energy_drain + lion
-id: bottled_danger | display_name: Bottled Danger | formula: nuke + glass_cannon
-id: bread_axe | display_name: Basher Axe | formula: baguette_bread + bored_face
-id: first_pistol | display_name: Homemade Gun | formula: debt_to_attack + blue_heart + debt_damage_to_enemy
-id: vegan_oni | display_name: Vegan Oni | formula: flex_on_crit + cactus
-id: bonus_common | display_name: Trash Gather | formula: sandal + beans + attack_speed_quest
-id: broccoli_devil | display_name: Broccoli Devil | formula: devil_face + broccoli
-id: angry_troll | display_name: Triggered Troll | formula: health_regen_percentage + fire_cracker
-id: shrimp | display_name: Shocking Shrimp | formula: lobster + shock_face
-id: calm_wraith | display_name: Moody | formula: calm_on_start + wraith_on_explosion
-id: dragon_slayer | display_name: Dragon Slayer <color=#54bdff>+1</color> | formula: single_rock + knife
-id: band | display_name: Band | formula: drum + singer + music_keyboard + guitar
-id: window | display_name: Window | formula: bag_of_crush + glass_cannon
-id: pig_book | display_name: <i>Postpartum Care of Sows</i> | formula: pen + pig
+id: death_finger | display_name: Death Finger | formula: lion + energy_drain
+id: hungry_glove | display_name: Creeping Hunger | formula: rice_ball + drooling_face + gloves
 id: open_hands | display_name: Open Hands | formula: lefthand + righthand
-id: ever_chosen | display_name: Everchosen | formula: love_face + devil_face + aggresive_face + blessing_of_nurgle
-id: right_elbow | display_name: Right Armstrong | formula: bag_of_flex + righthand + attack_speed_quest
-id: paradox_warlock | display_name: Paradox Warlock | formula: piggy + blackhole
-id: love_train | display_name: Love Train | formula: wonder_of_u + greedy_pot + cursed_charm
-id: walking_octopus | display_name: Walking Octopus | formula: purple_fish + high_heel
+id: kelpie | display_name: Kelpie | formula: blue_fish + horse
+id: calm_wraith | display_name: Moody | formula: wraith_on_explosion + calm_on_start
+id: pig_book | display_name: <i>Postpartum Care of Sows</i> | formula: pig + pen
+id: band | display_name: Band | formula: drum + music_keyboard + guitar + singer
+id: first_pistol | display_name: Homemade Gun | formula: debt_to_attack + debt_damage_to_enemy + blue_heart
+id: bottled_danger | display_name: Bottled Danger | formula: glass_cannon + nuke
+id: super_hot_dog | display_name: Super Hot Dog | formula: pepper + dog
+id: daqianlu | display_name: <i>Book of Austerity</i> | formula: pin + naked_run
+id: fuxi | display_name: Fu Xi | formula: super_bomb + foot_print
+id: angry_troll | display_name: Triggered Troll | formula: health_regen_percentage + fire_cracker
+id: onlyfans_fans | display_name: Onlyfans Fans | formula: love_face + credit_card
+id: old_chicken | display_name: Slowly Bored | formula: turtle + bored_face
+id: shrimp | display_name: Shocking Shrimp | formula: lobster + shock_face
+id: ever_chosen | display_name: Everchosen | formula: blessing_of_nurgle + devil_face + love_face + aggresive_face
+id: love_train | display_name: Love Train | formula: greedy_pot + cursed_charm + wonder_of_u
+id: bread_axe | display_name: Basher Axe | formula: baguette_bread + bored_face
+id: good_fruit | display_name: Good Fruit | formula: aggresive_face + good_poo + poison_apple
+id: dragon_slayer | display_name: Dragon Slayer <color=#54bdff>+1</color> | formula: single_rock + knife
+id: vegan_oni | display_name: Vegan Oni | formula: flex_on_crit + cactus
+id: window | display_name: Window | formula: glass_cannon + bag_of_crush
+id: bonus_common | display_name: Trash Gather | formula: attack_speed_quest + sandal + beans
+id: left_elbow | display_name: Left Armstrong | formula: linked_paperclips + lefthand + bag_of_flex
+Others:
+id: single_poo | rarity: choice | display_name: Poo
+id: cookie_small | rarity: permanent | display_name: Small Cookie
+id: shop_reroll_token | rarity: permanent | display_name: Refresh Ticket
+id: mermaid | rarity: legendary | display_name: Naga Siren
+id: rebel | rarity: legendary | display_name: Rebellion
+id: crit_chance_quest | rarity: epic | display_name: Angry
+id: cheers | rarity: legendary | display_name: (゜-゜)つロCheers
+id: curry_poo | rarity: combo | display_name: Poo Curry
+id: rosette | rarity: legendary | display_name: Rosette
+id: fortune_cookie | rarity: permanent | display_name: Fortune Cookie
+id: sugar_meter | rarity: legendary | display_name: Sugar Meter
+id: sleepy_tea | rarity: epic | display_name: Sleepy Tea
+id: low_health_rush | rarity: legendary | display_name: Last Minute
+id: perk_reroll_on_start | rarity: permanent | display_name: Reroll switch
+id: perk_printer | rarity: legendary | display_name: Perk Printer
+id: e_cigarette | rarity: rare | display_name: Electronic Cigarette
+id: blind_monkey | rarity: epic | display_name: Juxtapose
+id: chocolate | rarity: permanent | display_name: Chocolate
+id: let_me_see | rarity: legendary | display_name: LET ME SEE!
+id: cookie | rarity: permanent | display_name: Cookie
+id: dragondex | rarity: common | display_name: Dragondex
+id: costum | rarity: rare | display_name: Suit
+id: cappuccino | rarity: legendary | display_name: Cappuccino
+id: bag_of_oil | rarity: legendary | display_name: Bag of Oil
+id: roll_of_paper | rarity: epic | display_name: Roll Of Paper
+id: blacksmith | rarity: legendary | display_name: Brick
+id: eureka_in_jail | rarity: common | display_name: Eureka
+id: trolley_switch | rarity: permanent | display_name: Trolley Switch
+id: ji_bao | rarity: legendary | display_name: Right Armstrong
+id: catdog | rarity: combo | display_name: Catdog
+id: ultimate_greed | rarity: legendary | display_name: Ultimate Greed
+id: slack_off | rarity: common | display_name: Slack Off
+id: cookie_2 | rarity: permanent | display_name: Shinny Cookie
+id: perk_reroll_token | rarity: permanent | display_name: Cracked F5
+id: maga_hat | rarity: permanent | display_name: LMAO HAT
+id: three_trucks | rarity: rare | display_name: Three Trucks
+id: railgun | rarity: legendary | display_name: Railgun
+id: my_power_cookie | rarity: permanent | display_name: Overpowered Cookie
 ```
