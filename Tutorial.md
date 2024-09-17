@@ -548,4 +548,18 @@ Congratulations! Your mod is now published on the Steam Workshop and available f
 
 ## Learn More about Meme Mayhem Modding
 
+We also provide a set of APIs to retrieve data used in the base game, allowing mode developers to reuse them. The following APIs will print data to the log, which is stored in the mods' root directory (Press Ctrl + F8, then click "Open local mods folder").
+
+```lua
+MOD_MANAGER:AddMod(function(Api)
+    Api:PrintCharacters()
+    Api:PrintAttributes()
+    Api:PrintMissiles()
+    Api:PrintPerks()
+    Api:PrintRelics()
+    Api:PrintChoices()
+    Api:PrintBosses()
+end)
+```
+
 This tutorial only covers the modding basics to create a functional mod. If you encounter problems when creating your own mod, feel free to ask questions by [opening issues](../issues).
