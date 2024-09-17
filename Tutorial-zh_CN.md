@@ -545,4 +545,18 @@ https://github.com/user-attachments/assets/c189aec0-ca8e-4482-b75c-0d229209a62c
 
 ## 更多模组信息
 
-这个教程只包括了超级键盘侠模组的最基本用法。更多模组用法可以参考我们提供的[模组样例](..)。如果你在做模组的过程中遇到任何问题，可以[提问](../issues)。
+我们还提供了一些API用来获取游戏中使用的数据，以便模组开发者使用游戏本体的对象。以下这些API会打印数据到日志，日志存储路径为模组的根目录（Ctrl + F8, 然后点击`打开本地模组目录`）。
+```lua
+MOD_MANAGER:AddMod(function(Api)
+    Api:PrintCharacters()
+    Api:PrintAttributes()
+    Api:PrintMissiles()
+    Api:PrintPerks()
+    Api:PrintRelics()
+    Api:PrintChoices()
+    Api:PrintBosses()
+end)
+```
+
+这个教程只包括了超级键盘侠模组的最基本用法。更多模组用法可以参考我们提供的[模组样例](..)。
+如果你在做模组的过程中遇到任何问题，可以[提问](../issues)。
