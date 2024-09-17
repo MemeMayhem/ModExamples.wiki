@@ -160,38 +160,77 @@ id: bag_of_milk | rarity: epic | display_name: 一包牛奶
 id: bag_of_tomato | rarity: epic | display_name: 一包番茄
 id: bag_of_redtea | rarity: epic | display_name: 一包红茶
 Combos:
-id: left_elbow | display_name: 左臂 | formula: lefthand + linked_paperclips + bag_of_flex
-id: walking_octopus | display_name: 会走路的章鱼 | formula: high_heel + purple_fish
-id: vegan_oni | display_name: 素食恶鬼 | formula: flex_on_crit + cactus
-id: bonus_common | display_name: 垃圾叠放 | formula: attack_speed_quest + beans + sandal
-id: celebration_on_start | display_name: 赛前庆祝 | formula: the_finger + halftime_champagne
-id: windows_xp | display_name: 窗户XP | formula: window + walking_octopus
-id: open_hands | display_name: 双手 | formula: righthand + lefthand
-id: angry_troll | display_name: 生气的巨魔 | formula: fire_cracker + health_regen_percentage
-id: lucky_cat | display_name: 幸运小猫 | formula: red_envelop + cat
-id: fuxi | display_name: 伏羲 | formula: super_bomb + foot_print
-id: ever_chosen | display_name: 永世神选 | formula: blessing_of_nurgle + love_face + devil_face + aggresive_face
-id: hungry_glove | display_name: 蠕动的饥饿 | formula: drooling_face + gloves + rice_ball
-id: bottled_danger | display_name: 瓶装危机 | formula: glass_cannon + nuke
-id: band | display_name: 乐队 | formula: drum + music_keyboard + guitar + singer
-id: bread_axe | display_name: 碎骨锤 | formula: bored_face + baguette_bread
-id: daqianlu | display_name: 《大千录》 | formula: pin + naked_run
-id: old_chicken | display_name: 老鸡 | formula: bored_face + turtle
-id: super_hot_dog | display_name: 超级辣热狗 | formula: pepper + dog
+id: onlyfans_fans | display_name: 榜一大哥 | formula: love_face + credit_card
+id: death_finger | display_name: 死亡一指 | formula: energy_drain + lion
+id: ever_chosen | display_name: 永世神选 | formula: devil_face + aggresive_face + blessing_of_nurgle + love_face
+id: first_pistol | display_name: 第一男枪 | formula: debt_damage_to_enemy + debt_to_attack + blue_heart
+id: dragon_slayer | display_name: 口口剑<color=#54bdff>+22</color> | formula: single_rock + knife
 id: kelpie | display_name: 马形水怪 | formula: blue_fish + horse
-id: pig_book | display_name: 《母猪的产后护理》 | formula: pig + pen
-id: dragon_slayer | display_name: 口口剑<color=#54bdff>+22</color> | formula: knife + single_rock
-id: apple_phone | display_name: 平果手机 | formula: apple + uphone
-id: love_train | display_name: 爱之列车 | formula: cursed_charm + greedy_pot + wonder_of_u
-id: onlyfans_fans | display_name: 榜一大哥 | formula: credit_card + love_face
-id: broccoli_devil | display_name: 花椰菜恶魔 | formula: broccoli + devil_face
-id: shrimp | display_name: 布什·戈门 | formula: shock_face + lobster
-id: right_elbow | display_name: 右臂 | formula: righthand + attack_speed_quest + bag_of_flex
-id: first_pistol | display_name: 第一男枪 | formula: blue_heart + debt_to_attack + debt_damage_to_enemy
-id: good_fruit | display_name: 好果汁 | formula: good_poo + poison_apple + aggresive_face
-id: calm_wraith | display_name: 阴晴不定 | formula: calm_on_start + wraith_on_explosion
-id: death_finger | display_name: 死亡一指 | formula: lion + energy_drain
+id: fuxi | display_name: 伏羲 | formula: foot_print + super_bomb
 id: paradox_warlock | display_name: 悖论术士 | formula: blackhole + piggy
-id: window | display_name: 窗户 | formula: glass_cannon + bag_of_crush
+id: angry_troll | display_name: 生气的巨魔 | formula: fire_cracker + health_regen_percentage
+id: windows_xp | display_name: 窗户XP | formula: walking_octopus + window
+id: lucky_cat | display_name: 幸运小猫 | formula: red_envelop + cat
 id: happy_face | display_name: 满足 | formula: fast_food + drooling_face
+id: daqianlu | display_name: 《大千录》 | formula: naked_run + pin
+id: broccoli_devil | display_name: 花椰菜恶魔 | formula: broccoli + devil_face
+id: bread_axe | display_name: 碎骨锤 | formula: bored_face + baguette_bread
+id: old_chicken | display_name: 老鸡 | formula: bored_face + turtle
+id: bottled_danger | display_name: 瓶装危机 | formula: nuke + glass_cannon
+id: window | display_name: 窗户 | formula: bag_of_crush + glass_cannon
+id: open_hands | display_name: 双手 | formula: lefthand + righthand
+id: walking_octopus | display_name: 会走路的章鱼 | formula: high_heel + purple_fish
+id: pig_book | display_name: 《母猪的产后护理》 | formula: pen + pig
+id: super_hot_dog | display_name: 超级辣热狗 | formula: dog + pepper
+id: vegan_oni | display_name: 素食恶鬼 | formula: cactus + flex_on_crit
+id: left_elbow | display_name: 左臂 | formula: bag_of_flex + lefthand + linked_paperclips
+id: love_train | display_name: 爱之列车 | formula: greedy_pot + wonder_of_u + cursed_charm
+id: shrimp | display_name: 布什·戈门 | formula: lobster + shock_face
+id: hungry_glove | display_name: 蠕动的饥饿 | formula: rice_ball + gloves + drooling_face
+id: apple_phone | display_name: 平果手机 | formula: uphone + apple
+id: right_elbow | display_name: 右臂 | formula: bag_of_flex + attack_speed_quest + righthand
+id: good_fruit | display_name: 好果汁 | formula: good_poo + poison_apple + aggresive_face
+id: celebration_on_start | display_name: 赛前庆祝 | formula: the_finger + halftime_champagne
+id: calm_wraith | display_name: 阴晴不定 | formula: calm_on_start + wraith_on_explosion
+id: bonus_common | display_name: 垃圾叠放 | formula: beans + sandal + attack_speed_quest
+id: band | display_name: 乐队 | formula: guitar + drum + singer + music_keyboard
+Others:
+id: mermaid | rarity: legendary | display_name: 小娜迦
+id: not_count | rarity: legendary | display_name: 一诺千金
+id: chocolate | rarity: permanent | display_name: 巧克力
+id: costum | rarity: rare | display_name: 皮套
+id: slack_off | rarity: common | display_name: 摸了
+id: eureka_in_jail | rarity: common | display_name: 龙场悟道
+id: maga_hat | rarity: permanent | display_name: LMAO帽
+id: perk_reroll_token | rarity: permanent | display_name: 塑料F5
+id: rebel | rarity: legendary | display_name: 逆反
+id: ultimate_greed | rarity: legendary | display_name: 终极贪婪
+id: perk_reroll_on_start | rarity: permanent | display_name: 投胎开关
+id: cappuccino | rarity: legendary | display_name: 卡普奇诺
+id: cookie_2 | rarity: permanent | display_name: 闪光曲奇
+id: bag_of_oil | rarity: legendary | display_name: 一包油
+id: ji_bao | rarity: legendary | display_name: 右臂
+id: single_poo | rarity: choice | display_name: 便便
+id: roll_of_paper | rarity: epic | display_name: 卷纸
+id: curry_poo | rarity: combo | display_name: 大便味的咖喱
+id: shop_reroll_token | rarity: permanent | display_name: 刷新券
+id: blind_monkey | rarity: epic | display_name: 并列
+id: sleepy_tea | rarity: epic | display_name: 昏睡红茶
+id: low_health_rush | rarity: legendary | display_name: 逆风翻盘
+id: dragondex | rarity: common | display_name: Dragondex
+id: sugar_meter | rarity: legendary | display_name: 糖度仪
+id: three_trucks | rarity: rare | display_name: 三辆卡车
+id: blacksmith | rarity: legendary | display_name: 打铁
+id: rosette | rarity: legendary | display_name: 玫瑰花结
+id: fortune_cookie | rarity: permanent | display_name: 幸运饼干
+id: catdog | rarity: combo | display_name: 猫狗
+id: e_cigarette | rarity: rare | display_name: 睿克7代
+id: railgun | rarity: legendary | display_name: 电磁炮
+id: cookie_small | rarity: permanent | display_name: 小小曲奇
+id: cookie | rarity: permanent | display_name: 曲奇
+id: crit_chance_quest | rarity: epic | display_name: 红脸
+id: cheers | rarity: legendary | display_name: (゜-゜)つロ干杯
+id: perk_printer | rarity: legendary | display_name: 口胡印卡
+id: let_me_see | rarity: legendary | display_name: 让我康康！
+id: trolley_switch | rarity: permanent | display_name: 列车轨道开关
 ```
