@@ -1,4 +1,4 @@
-Each [CombatUnit](./CombatUnit-Methods.md) has its own `AttackManager` instance.
+Each [CombatUnit](./CombatUnit-Methods) has its own `AttackManager` instance.
 Assuming you have a `CombatUnit` called `caster`, you can access its `AttackManager` like this:
 ```
 local attack_manager = caster:Attack
