@@ -1,31 +1,37 @@
 Each [CombatUnit](./CombatUnit-Methods) has its own `AttackManager` instance.
 Assuming you have a `CombatUnit` called `caster`, you can access its `AttackManager` like this:
-```
+```lua
 local attack_manager = caster:Attack
 ```
 Below is the method list of `AttackManager`.
 
-```
+```lua
+---@param caster CombatUnit
 AttackManager:IsAttackCritical(caster)
-    caster: CombatUnit
+
+---@param target CombatUnit
+---@param missile_id string
 AttackManager:IsAttackDodged(target, missile_id)
-    target: CombatUnit
-    missile_id: string
-    skip_animations: boolean
-    is_temp: boolean
+
+---@param emoji_id string
+---@param count number
+---@param count number
 AttackManager:AddEmojiToDeck(emoji_id, count, index)
-    emoji_id: string
-    count: number
-    index: number
+
+---@param emoji_id string
 AttackManager:RemoveEmojiFromDeck(emoji_id)
-    emoji_id: string
+
 AttackManager:GetEmojiDeck()
+
 AttackManager:GetAvailableEmojiIdsInDeck()
+
 AttackManager:HasRock()
+
+---@param target CombatUnit
+---@param missile_id string
 AttackManager:NewMissileAttack(target, missile_id)
-    target: CombatUnit
-    missile_id: string
+
+---@param target CombatUnit
+---@param from_open_hand boolean
 AttackManager:NewUltimateAttack(target, from_open_hand)
-    target: CombatUnit
-    from_open_hand: boolean
 ```
