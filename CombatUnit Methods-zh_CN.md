@@ -9,7 +9,7 @@ combat_unit.Attack:RegisterOnMissileImpactCallback(name, function(level, attack_
 end)
 ```
 在上面这个例子中, 回调函数参数中的 `caster` 和 `target` 都是 `CombatUnit` 类型的实例, 它们提供了很多很实用的方法.
-此外，每个 `CombatUnit` 还包含一个 [AttackManager](./AttackManager%20Methods.md) 实例，它同样也提供了很多实用的方法.
+此外，每个 `CombatUnit` 还包含一个 [AttackManager](./AttackManager-Methods.md) 实例，它同样也提供了很多实用的方法.
 假设现在你有一个名为 `caster` 的 `CombatUnit` ，你可以通过如下方式访问它的 `AttackManager`:
 ```
 local attack_manager = caster:Attack

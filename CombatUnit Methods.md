@@ -9,7 +9,7 @@ combat_unit.Attack:RegisterOnMissileImpactCallback(name, function(level, attack_
 end)
 ```
 In above example, both `caster` and `target` in the callback function parameters are `CombatUnit` type instance, which provides bunch of useful methods.
-Besides, each `CombatUnit` also has a [AttackManager](./AttackManager%20Methods.md) instance, which also provides useful methods.
+Besides, each `CombatUnit` also has a [AttackManager](./AttackManager-Methods.md) instance, which also provides useful methods.
 Assuming you have a `CombatUnit` called `caster`, you can access its `AttackManager` like this:
 ```
 local attack_manager = caster:Attack

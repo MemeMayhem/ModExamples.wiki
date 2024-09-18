@@ -1,4 +1,4 @@
-每一个 [CombatUnit](./CombatUnit%20Methods-zh_CN.md) 都有自己的 `AttackManager` 实例.
+每一个 [CombatUnit](./CombatUnit-Methods-zh_CN.md) 都有自己的 `AttackManager` 实例.
 假设现在你有一个名为 `caster` 的 `CombatUnit` ，你可以通过如下方式访问它的 `AttackManager`:
 ```
 local attack_manager = caster:Attack
