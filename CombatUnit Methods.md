@@ -127,4 +127,66 @@ CombatUnit:IsBoss()
 
 CombatUnit:IsFinalBoss()
 
+---@param callback fun(level)
+CombatUnit:RegisterOnUnitCreateCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level)
+CombatUnit:RegisterOnBeforeCombatStartCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, target)
+CombatUnit:RegisterOnCombatStartCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level)
+CombatUnit:RegisterOnCombatEndCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, time)
+CombatUnit:RegisterOnCombatPeriodicCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, time)
+CombatUnit:RegisterOnCombatDelayedCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, damage_amount, attacker, defender)
+CombatUnit:RegisterOnDamageTakenCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, damage_amount, attacker, defender)
+CombatUnit:RegisterOnDamageDealCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, heal_amount, healer)
+CombatUnit:RegisterOnHealCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, consume_amount)
+CombatUnit:RegisterOnGoldConsumeCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, current_gold)
+CombatUnit:RegisterOnPlayerGoldChangeCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, perk_id)
+CombatUnit:RegisterOnBuyPerkCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, relic_id)
+CombatUnit:RegisterOnBuyRelicCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, caster, target)
+CombatUnit:RegisterOnStunnedCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, caster, target)
+CombatUnit:RegisterOnEnemyStunnedCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, caster, target)
+CombatUnit:RegisterOnStunnedEndCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, caster, target)
+CombatUnit:RegisterOnEnemyStunnedEndCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, caster, target)
+CombatUnit:RegisterOnPoolymorphedCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, caster, target)
+CombatUnit:RegisterOnEnemyPoolymorphedCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, attribute, old_value, new_value)
+CombatUnit:RegisterOnSetAttributeCallback(perk_or_relic_name, callback)
+
+---@param callback fun(level, attack_data, caster)
+CombatUnit:RegisterOnOpponentMissileLaunchCallback(perk_or_relic_name, callback)
 ```
