@@ -1,3 +1,5 @@
+This page is no longer updated. See [FAQ](./FAQ) instead.
+
 ## What if my mod is not doing anything?
 
 Follow the [wiki](Home) to install an example mod and verify the example mod is working as expected. If the example mod is also not working, it may be a compatibility issue between the mod and the game. [Report](../issues) it to the developers.

@@ -1,8 +1,33 @@
 The [tutorial](./Tutorial.md) is the best starting point to learn how to make mods for Meme Mayhem. It only covers the very basics though and you may still have many questions about how to turn your idea into a functioning mod. Here we have collected some commonly asked questions from the community. If you can't find your answer here, feel free to ask with [github issues](../issues).
 
-## My mod is not loaded correctly or something is messed up.
+## What if my mod is not doing anything?
 
-This is usually caused by errors in the mod script. Check our [troubleshooting](./Troubleshooting) guide to identify the source of the error. If you are not able to fix the issue yourself, you can create a github issue and attach the `Player.log` file and your entire mod folder in a zip for us to take a look.
+Follow the [wiki](Home) to install an example mod and verify the example mod is working as expected. If the example mod is also not working, it may be a compatibility issue between the mod and the game. [Report](../issues) it to the developers.
+
+If the example mod works, press "Ctrl + F8" in the game to open the mod UI and check if your mod is correctly loaded. If there is an error message displayed for your mod, fix the error and restart the game to try again.
+
+If your mod is correctly listed in the mod UI but still doesn't do anything in the game, check the "Player.log" file located at `%USERPROFILE%\AppData\LocalLow\Cr3 Studio\Meme Mayhem` and see if there are any errors related to your mod.
+
+## What if the game gets stuck at the loading screen，my mod character is locked or something is totally broken?
+
+If there are errors in the mod scripts, the mod character cannot be loaded correctly and you may see it being locked:
+
+![Locked Mod Character](./images/faq_locked.png)
+
+Script errors can also cause other issues, like game being stuck at the loading screen, battle freeze, severe FPS drop, etc.
+
+These errors will be logged to the "Player.log" file located at `%USERPROFILE%\AppData\LocalLow\Cr3 Studio\Meme Mayhem`. Find the file and locate errors with a Lua stack trace. The stack trace may look like this:
+
+```
+LuaExceptionWithStackTrace: [string "UGC-Mods-Custom Relic/Trigger.lua.txt"]:31: This mod has failed to load.
+stack traceback:
+	[C]: in function 'error'
+	[string "UGC-Mods-Custom Relic/Trigger.lua.txt"]:31: in main chunk
+```
+
+The above stack trace points to an error in a mod named "Custom Relic". Its `Trigger.lua.txt` file throws an error on line 31.
+
+If you are not able to fix the issue yourself, you can create a github issue and attach the `Player.log` file and your entire mod folder in a zip for us to take a look.
 
 ## How to set the character's initial attributes/perks?
 

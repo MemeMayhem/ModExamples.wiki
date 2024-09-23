@@ -1,8 +1,35 @@
 如果你是新手，请先阅读[新手教程](./Tutorial-zh_CN.md)。完成新手教程之后就可以开始制作自己的模组了。这里收集了一些大家经常问到的问题。如果你还有其他问题，可以在[github issues](../issues)里提问。
 
-## 我的模组加载不进来或者加载错误
+## 我的模组没有被加载进游戏
 
-这一般是因为脚本文件有错误导致的。可以参考[Troubleshooting](./Troubleshooting)指南排查错误。如果还是没法解决，可以在[github issues](../issues)上传你的`Player.log`文件还有模组压缩包让我们帮忙看看。
+如果你的模组没有被加载到游戏里，可以先试试下载一个示例模组，看看示例模组是否能被正常加载。如果示例模组也不能正常加载，那么可能是模组放置的目录结构不正确。参考[教程](./Tutorial-zh_CN)里的目录结构仔细对照模组的位置是否正常。如果示例模组位置正确但是还是无法加载，可以发[issues](../issues)报告问题。
+
+如果示例模组能被加载，但是你自己的模组不可以，确定模组位置正常后在游戏里按"Ctrl + F8"打开模组管理界面，看看是否有错误信息。如果有显示错误信息，按错误信息进行修改后再重启游戏看看。
+
+如果模组管理界面显示正常，但是模组角色还是没有显示，可以看看游戏的日志文件`Player.log`。这个文件在`%USERPROFILE%\AppData\LocalLow\Cr3 Studio\Meme Mayhem`。看看里面是否有错误信息记录，然后根据里面的错误信息进行修改。
+
+## 游戏卡在了加载界面、自定义角色是锁住的或者有其他显示异常
+
+如果脚本里有错误，自定义角色可能会显示被锁住：
+
+![锁住的自定义角色](./images/faq_locked-zh_CN.png)
+
+脚本错误也可能导致其他异常，比如卡在加载界面，卡在战斗过程中，或者出现明显掉帧等。
+
+这些脚本错误信息会被输出到日志文件`Player.log`里。在`%USERPROFILE%\AppData\LocalLow\Cr3 Studio\Meme Mayhem`找到这个文件，然后查看里面的错误记录。
+
+脚本文件的错误信息一般像下面这个样子：
+
+```
+LuaExceptionWithStackTrace: [string "UGC-Mods-Custom Relic/Trigger.lua.txt"]:31: This mod has failed to load.
+stack traceback:
+    [C]: in function 'error'
+    [string "UGC-Mods-Custom Relic/Trigger.lua.txt"]:31: in main chunk
+```
+
+上面的错误信息显示一个名叫"Custom Relic"的模组没有正常加载，错误发生在这个模组脚本文件`Trigger.lua.txt`的第31行。
+
+如果还是没法解决，可以在[github issues](../issues)上传你的`Player.log`文件还有模组压缩包让我们帮忙看看。
 
 ## 怎么修改角色的初始属性和初始能力
 
