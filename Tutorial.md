@@ -562,4 +562,6 @@ MOD_MANAGER:AddMod(function(Api)
 end)
 ```
 
-This tutorial only covers the modding basics to create a functional mod. If you encounter problems when creating your own mod, feel free to ask questions by [opening issues](../issues).
+This tutorial only covers the modding basics to create a functional mod. To learn more about how to make Meme Mayhem mods, check out our [mod examples](..) here.
+
+When createing your own mod, you may encounter more problems. Check out our [FAQ](./FAQ) page for the most commonly asked questions. If it still doesn't solve your problem, feel free to ask questions by [opening issues](../issues).
