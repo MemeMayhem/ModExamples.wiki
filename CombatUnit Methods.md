@@ -19,6 +19,7 @@ Below is the method list of `CombatUnit`.
 
 ```lua
 CombatUnit:IsAlive()
+CombatUnit:GetMainOpponent()
 
 ---@param name string
 ---@param apply_event: string

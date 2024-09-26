@@ -19,6 +19,7 @@ local attack_manager = caster:Attack
 
 ```lua
 CombatUnit:IsAlive()
+CombatUnit:GetMainOpponent()
 
 ---@param name string
 ---@param apply_event: string
