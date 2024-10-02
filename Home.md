@@ -1,19 +1,19 @@
 [中文版](./Home-zh_CN)
 
-欢迎来到超级键盘侠模组Wiki！
+Welcome to the Meme Mayhem Modding wiki!
 
-## 超级键盘侠中的模组
+## Mods in Meme Mayhem
 
-超级键盘侠内置了模组支持。不需要额外的模组加载器或工具即可使用模组。创建超级键盘侠的模组也非常简单，只需要一个文本编辑器即可（推荐[Visual Studio Code](https://code.visualstudio.com/)）。
+Meme Mayhem has modding support built-in. No extenral mod loader or tool is required to play Meme Mayhem with mods. Creating mods for Meme Mayhem is also very simple and a text editor is all that's required.
 
-## 安装模组
+## Play Mods
 
-请前往超级键盘侠的Steam页面并导航到[创意工坊](https://steamcommunity.com/app/2719030/workshop/)。订阅一个模组，启动游戏并选择“玩MOD”开始。
+To play Meme Mayhem mods, go to Meme Mayhem Steam page and navigate to the Workshop tab. Subscribe to a mod, start the game and choose "Play Mods" to begin.
 
-## 创建模组
+## Create Mods
 
-要创建模组，请按照我们的[模组教程](./Tutorial-zh_CN)来创建和发布您的第一个模组。
+To create Meme Mayhem mods, follow our [modding tutorial](./Tutorial) ([中文版教程](./Tutorial-zh_CN)) to create and publish your first mod.
 
-掌握了模组的基础知识后，请查看我们的[模组示例](..)以了解更多可以用模组实现的功能。
+Once you get a hold of the modding basics, check out our [mod examples](..) to find out what more you can do with mods.
 
-一些常见问题在[FAQ](./FAQ-zh_CN)有解答。如果您还有更多问题，欢迎随时在这里[提问](../issues)。
+Some commonly asked questions are answered in the [FAQ](./FAQ) ([中文版FAQ](./FAQ-zh_CN)). If it still have more questions, feel free to [open issues](../issues).
