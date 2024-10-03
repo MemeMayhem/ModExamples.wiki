@@ -4,7 +4,7 @@
 
 ## 创建模组
 
-每个超级键盘侠的模组都存在一个文件目录下面。这个目录包括了模组所有的数据、图像和脚本文件。要创建一个新模组，先找到本地模组的存储目录`%USERPROFILE%\AppData\LocalLow\Cr3 Studio\Meme Mayhem\Mods`，然后在下面创建一个新文件目录。如果`Mods`目录不存在，可以手动创建。
+每个超级键盘侠的模组都存在一个文件目录下面。这个目录包括了模组所有的数据、图像和脚本文件。要创建一个新模组，先找到本地模组的存储目录`%USERPROFILE%\AppData\LocalLow\Cr3 Studio\Meme Mayhem\Mods`（如果你用的是Linux系统，比如Steam Deck，路径可以参考这个[issue](../issues/36)），然后在下面创建一个新文件目录。如果`Mods`目录不存在，可以手动创建。
 
 这个教程里我们的新模组就叫`First Mod`，所以我们给新创建的文件目录也叫这个名字。创建好目录之后在再添加一个`manifest.json`文本文件，内容如下：
 

@@ -4,7 +4,7 @@ This is a step-by-step guide to help you create your first Meme Mayhem mod.
 
 ## Create a mod
 
-Every Meme Mayhem mod is stored in a folder that contains data files, image files, and script files. To create a new mod, simply create a new folder under `%USERPROFILE%\AppData\LocalLow\Cr3 Studio\Meme Mayhem\Mods` and add the necessary files. If the `Mods` folder does not exist, create it first.
+Every Meme Mayhem mod is stored in a folder that contains data files, image files, and script files. To create a new mod, simply create a new folder under `%USERPROFILE%\AppData\LocalLow\Cr3 Studio\Meme Mayhem\Mods` (if you are on Linux, e.g., Steam Deck, use the path mentioned in this [issue](../issues/36)) and add the necessary files. If the `Mods` folder does not exist, create it first.
 
 In this tutorial, we will name our mod "First Mod". To create it, we need to create a new folder called `First Mod` and add a `manifest.json` file with the following content:
 
