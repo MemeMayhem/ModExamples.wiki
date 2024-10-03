@@ -32,7 +32,7 @@ Restart the game and open the mod manager UI by pressing "Ctrl + F8". Our `First
 
 ![Mod Manager UI](images/tutorial_mod_manager.png)
 
-If the mod manager does not list your mod, click the "Open local mods folder" button and check if your mod is placed in the right location. After correcting any errors, restart the game to reload the mods.
+If the mod manager does not list your mod, click the "Open local mods folder" button and check if your mod is placed in the right location. After correcting any errors, restart the game to reload the mods. After the mod is correctly loaded by the mod manager, you can use `Ctrl + F5` to reload mods after making script changes. This is faster than restarting the game but only works after your mod is correctly loaded.
 
 ## Add a character
 
@@ -52,7 +52,7 @@ end)
 
 The script registers the mod by calling `MOD_MANAGER:AddMod` and adds a new character in its implementation function. The new character is a copy of the existing "naysayer" character but with a different name.
 
-Restart the game and click "Play Mods". You should see our "First Mod Character" character as a selectable option.
+Reload mods by pressing `Ctrl + F5` in the game, and click "Play Mods". You should see our "First Mod Character" character as a selectable option.
 
 ![First Mod Character](images/tutorial_first_mod_character.png)
 
@@ -81,7 +81,7 @@ end)
 
 Two image files are added: `my_character_small.png` and `my_character_large.png`. Note that file extensions are omitted when they are referenced in Lua.
 
-Restart the game and your character will now have a new look:
+Reload mods with `Ctrl + F5` and your character will now have a new look:
 
 ![New Character Look](images/tutorial_new_character_look.png)
 
@@ -176,7 +176,7 @@ end)
 
 The updated mod script introduces a new emoji named "My Powerful Rock", which inflicts significant damage per hit. This emoji is also set as the default in the starting emoji collection for our mod character. You can find a list of all available emoji missiles here: [Missiles](./Missiles)
 
-Restart the game and play the mod character:
+Reload mods with `Ctrl + F5` and play the mod character:
 
 ![My Power Rock](images/tutorial_my_power_rock.png)
 
@@ -464,7 +464,7 @@ The registered boss won't appear in the campaign yet. We need to update the camp
 
 **Here you need to specify exactly 6 bosses**. We reuse existing bosses for the middle 4 and our custom boss is the first and last. A complete list of built-in bosses can be found at [Bosses](./Bosses).
 
-Restart the game and you will be able to fight against your custom boss.
+Reload mods with `Ctrl + F5` and you will be able to fight against your custom boss.
 
 ![My Boss](images/tutorial_my_boss.png)
 
@@ -514,7 +514,7 @@ Once you have added the event, you can include it in your campaign by updating t
     })
 ```
 
-Restart the game and the event will be randomly triggered during the campaign.
+Reload mods with `Ctrl + F5` and the event will be randomly triggered during the campaign.
 
 Remember to customize the event details and options to fit your mod's theme and gameplay.
 

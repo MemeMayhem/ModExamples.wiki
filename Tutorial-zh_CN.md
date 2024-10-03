@@ -32,7 +32,7 @@ Meme Mayhem\Mods
 
 ![Mod Manager UI](images/tutorial_mod_manager-zh_CN.png)
 
-如果你的模组没有出现在模组管理界面，点击"打开本地模组目录"然后看看新建的模组是不是在打开的目录下面。改完模组目录结构后需要重启游戏来重新加载模组。
+如果你的模组没有出现在模组管理界面，点击"打开本地模组目录"然后看看新建的模组是不是在打开的目录下面。改完模组目录结构后需要重启游戏来重新加载模组。当你的模组被成功加载后，后续你可以用`Ctrl + F5`来重载模组。这样做比重启游戏要快，但是只有在模组已经被成功加载后才会生效。
 
 ## 添加角色
 
@@ -52,7 +52,7 @@ end)
 
 上面的脚本调用`MOD_MANAGER:AddMod`来注册模组，然后在创建了一个新的角色。这个新角色从游戏本体的"naysayer"拷贝生成，这里我们只修改了角色的名字。
 
-重启游戏，然后点击"玩Mod"，之后我们就可以看见新创建的角色了。
+按`Ctrl + F5`重载模组，然后点击"玩Mod"，之后我们就可以看见新创建的角色了。
 
 ![First Mod Character](images/tutorial_first_mod_character-zh_CN.png)
 
@@ -81,7 +81,7 @@ end)
 
 新增的两个图片文件是`my_character_small.png`和`my_character_large.png`。注意在脚本文件中引用时不要加文件后缀。
 
-重启游戏后这个角色的形象就更新了：
+按`Ctrl + F5`重载模组后这个角色的形象就更新了：
 
 ![New Character Look](images/tutorial_new_character_look-zh_CN.png)
 
@@ -177,7 +177,7 @@ end)
 
 上面的脚本新加了一个叫`我的强力石头`的表情子弹，这个子弹拥有超高的伤害。游戏开始时角色的弹夹里我们放了两个这样的表情子弹。游戏里所有自带表情子弹参看：[Missiles](./Missiles-zh_CN)
 
-重启游戏就可以看到角色拥有了新的子弹：
+按`Ctrl + F5`重载模组就可以看到角色拥有了新的子弹：
 
 ![My Power Rock](images/tutorial_my_power_rock-zh_CN.png)
 
@@ -467,7 +467,7 @@ end)
 
 **注意这里必须指定6个头目，不能多也不能少。** 中间4个我们复用了现有的，第一个和最后一个是我们新加的。所有游戏内置头目参见：[Bosses](./Bosses-zh_CN.md)。
 
-重启游戏后就可以和我们的自建头目用表情战斗了：
+按`Ctrl + F5`重载模组后就可以和我们的自建头目用表情战斗了：
 
 ![My Boss](images/tutorial_my_boss-zh_CN.png)
 
@@ -517,7 +517,7 @@ end)
     })
 ```
 
-重启游戏再打到某些关卡就可以触发这个自定的事件了。
+按`Ctrl + F5`重载模组再打到某些关卡就可以触发这个自定的事件了。
 
 游戏内置事情完整列表参见：[Choices](./Choices-zh_CN)。
 

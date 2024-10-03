@@ -29,6 +29,10 @@ The above stack trace points to an error in a mod named "Custom Relic". Its `Tri
 
 If you are not able to fix the issue yourself, you can create a github issue and attach the `Player.log` file and your entire mod folder in a zip for us to take a look.
 
+## How to reload the mod without restarting the game?
+
+When working on your mod, you can press `Ctrl + F5` in the game to reload mods after making changes to the mod script. Restarting the game also works but is slower. Note that this will only reload mods that are already loaded by the game. If you have added a new mod, it won't detect the new mod until you restart the game.
+
 ## How to set the character's initial attributes/perks?
 
 The tutorial has demonstrated how to set the character's initial emojis and relics. Setting other attributes/perks is very similar. For example:
