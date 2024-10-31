@@ -389,6 +389,10 @@ end)
 
 游戏内置神器列表可以参见：[Relics](./Relics-zh_CN)。
 
+如果需要将新的神器加入商店和boss的掉落列表，可以在最后加一个参数设置为**true**
+
+如 `Api:RegisterRelic(name, config, callback, true)`
+
 到这里我们的角色就基本完整了。
 
 ![Overpowered Cookie](images/tutorial_my_power_cookie-zh_CN.png)
@@ -520,6 +524,77 @@ end)
 按`Ctrl + F5`重载模组再打到某些关卡就可以触发这个自定的事件了。
 
 游戏内置事情完整列表参见：[Choices](./Choices-zh_CN)。
+
+<details>
+
+<summary><b>进阶</b></summary>
+
+可以自定义某些事件只会在某些波次之间触发
+
+`Api:RegisterWaveRequiredChoices(choice_id, min_wave, max_wave)`
+
+其中`min_wave`和`max_wave`（包含）是波次的范围，可以设置为nil，来表示没有上限或者下限
+
+也可以自定义某些波次只会出现这个事件
+
+`Api:RegisterWaveSpecialChoices(choice_id, min_wave, max_wave, limit_characters:table<string>)`
+
+其中`min_wave`和`max_wave`（包含）是波次的范围，**不能为nil**，如果两个相等则只会在这一波次出现，否则范围波次内都只会出现这个事件
+
+`limit_characters`是一个角色id的列表，只有这些角色会触发这个事件，如果为空则所有角色都会触发（不建议这么做，因为会影响其他mod）
+
+如果在该波次发现了多个满足条件的`RegisterWaveSpecialChoices`，则会从这些事件中随机选择一个
+
+详情请参考[模组样例](..)中的`Advanced-Mod1`
+
+**事件的选项支持某些限制条件**
+可以在`options`的entry中添加`requirement`字段
+目前支持的限制条件有：
+```lua
+    options = {
+        ...
+        {
+            ...
+            -- 限制需要有该神器，只能限制一个
+            requirement = {
+                relic = "trolley_switch",
+            },
+        },
+        {
+            ...
+            -- 限制需要有该能力，只能限制一个
+            requirement = {
+                perk = "gain_attack",
+            },
+        },
+        {
+            ...
+            -- 限制需要有该稀有度的神器，只能限制一个稀有度
+            requirement = {
+                relic_rarity = "epic",
+            },
+        },
+        {
+            ...
+            -- 限制需要有该属性，可以限制多个，多个必须同时满足才可解锁
+            requirement = {
+                attributes = {
+                    attack = 30,
+                },
+            },
+        },
+        {
+            ...
+            -- 限制需要选择过这些事件的这些选项才可以解锁
+            requirement = {
+                choice_selected = {
+                    ["my_choice_id"] = { 1 },
+                },
+            },
+        },
+    }
+```
+</details>
 
 ## 完整版本
 

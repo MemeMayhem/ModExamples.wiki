@@ -388,6 +388,10 @@ A complete list of built-in relics can be found at [Relics](./Relics).
 
 With emojis, perks, and relics, we now have a complete (albeit simple) character.
 
+If you want to add the relic to relic pool to make it appear in shop or boss drop, you can set the forth parameter of `RegisterRelic` to **true**
+
+For example, `Api:RegisterRelic(name, config, callback, true)`
+
 ![Overpowered Cookie](images/tutorial_my_power_cookie.png)
 
 ## Add a boss
@@ -519,6 +523,80 @@ Reload mods with `Ctrl + F5` and the event will be randomly triggered during the
 Remember to customize the event details and options to fit your mod's theme and gameplay.
 
 A complete list of built-in choices can be found at [Chocies](./Choices).
+
+<details>
+
+<summary><b>Advanced</b></summary>
+
+You can custom the choice to only appear in certain waves by using
+
+`Api:RegisterWaveRequiredChoices(choice_id, min_wave, max_wave)`
+
+where `min_wave` and `max_wave` (inclusive) are the range of waves, can be set to nil to indicate no lower or upper limit
+
+You can also custom the choice to only appear in certain waves by using
+
+`Api:RegisterWaveSpecialChoices(choice_id, min_wave, max_wave, limit_characters:table<string>)`
+
+where `min_wave` and `max_wave` (inclusive) are the range of waves (**they can't be nil**). If they are equal, the event will only appear in this wave, otherwise it will appear in the range of waves．
+
+`limit_characters` is a list of character ids that can trigger this event, if empty then all characters can trigger this event (not recommended as it will affect other mods)
+
+If more than one `RegisterWaveSpecialChoices` is registered in the same wave, the game will randomly select one of them.
+
+Check out `Advanced-Mod1` of our [mod examples](..)
+
+**Requirement config for choice event**
+
+`requirement` can be set in the choice event options
+
+There are the requirements that we support now:
+
+```lua
+    options = {
+        ...
+        {
+            ...
+            -- limit relic
+            requirement = {
+                relic = "trolley_switch",
+            },
+        },
+        {
+            ...
+            -- limit perk
+            requirement = {
+                perk = "gain_attack",
+            },
+        },
+        {
+            ...
+            -- limit relic rarity
+            requirement = {
+                relic_rarity = "epic",
+            },
+        },
+        {
+            ...
+            -- limit attributes, you can set multiple attributes, all of them must be satisfied to unlock
+            requirement = {
+                attributes = {
+                    attack = 30,
+                },
+            },
+        },
+        {
+            ...
+            -- limit selected options in previous events, all of them must be satisfied to unlock
+            requirement = {
+                choice_selected = {
+                    ["my_choice_id"] = { 1 },
+                },
+            },
+        },
+    }
+```
+</details>
 
 ## Put everything together
 
