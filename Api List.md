@@ -329,7 +329,6 @@ Api:RegisterWaveSpecialChoices(choice_id, min_wave, max_wave, limit_characters)
 ---@field string Unit
 ---@field icon string
 ---@field icon_high_resolution string
----@field attack_ids table<string>
 ---@field cosmetic_data table change ultimate by ultimate_id, the ultimate must be registerd in Api:RegisterUltimate or use an existing ultimate
 ---@field attributes table<string, number> set attributes value
 ---@field perks table<string, number> the perk ids and levels of the boss

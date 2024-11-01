@@ -226,7 +226,7 @@ Api:CreateCharacter(new_character_id, character_id, config)
 ---@param config CharacterConfig 配置中的id将用作new_character_id
 Api:CopyCharacter(base_character_id, config)
 
----设置角色的初始弹药，可在角色配置中直接设置“attack_ids”，而不用调用这个Api
+---设置角色的初始弹药，可在角色配置中直接设置 attack_ids ，而不用调用这个Api
 ---@param character_id string
 ---@param magazine table<string> 通过Api:RegisterMissile注册的子弹id表
 Api:SetCharacterStartMagazine(character_id, magazine)
@@ -328,7 +328,6 @@ Api:RegisterWaveSpecialChoices(choice_id, min_wave, max_wave, limit_characters)
 ---@field string 单位
 ---@field icon string
 ---@field icon_high_resolution string
----@field attack_ids table<string>
 ---@field cosmetic_data table 通过ultimate_id改变大招的视觉效果，终极技必须通过Api:RegisterUltimate注册或使用已有的ultimate_id
 ---@field attributes table<string, number> 设置属性值
 ---@field perks table<string, number> Boss的能力id及等级
