@@ -551,48 +551,48 @@ end)
 可以在`options`的entry中添加`requirement`字段
 目前支持的限制条件有：
 ```lua
-    options = {
+options = {
+    ...
+    {
         ...
-        {
-            ...
-            -- 限制需要有该神器，只能限制一个
-            requirement = {
-                relic = "trolley_switch",
+        -- 限制需要有该神器，只能限制一个
+        requirement = {
+            relic = "trolley_switch",
+        },
+    },
+    {
+        ...
+        -- 限制需要有该能力，只能限制一个
+        requirement = {
+            perk = "gain_attack",
+        },
+    },
+    {
+        ...
+        -- 限制需要有该稀有度的神器，只能限制一个稀有度
+        requirement = {
+            relic_rarity = "epic",
+        },
+    },
+    {
+        ...
+        -- 限制需要有该属性，可以限制多个，多个必须同时满足才可解锁
+        requirement = {
+            attributes = {
+                attack = 30,
             },
         },
-        {
-            ...
-            -- 限制需要有该能力，只能限制一个
-            requirement = {
-                perk = "gain_attack",
+    },
+    {
+        ...
+        -- 限制需要选择过这些事件的这些选项才可以解锁
+        requirement = {
+            choice_selected = {
+                ["my_choice_id"] = { 1 },
             },
         },
-        {
-            ...
-            -- 限制需要有该稀有度的神器，只能限制一个稀有度
-            requirement = {
-                relic_rarity = "epic",
-            },
-        },
-        {
-            ...
-            -- 限制需要有该属性，可以限制多个，多个必须同时满足才可解锁
-            requirement = {
-                attributes = {
-                    attack = 30,
-                },
-            },
-        },
-        {
-            ...
-            -- 限制需要选择过这些事件的这些选项才可以解锁
-            requirement = {
-                choice_selected = {
-                    ["my_choice_id"] = { 1 },
-                },
-            },
-        },
-    }
+    },
+}
 ```
 </details>
 

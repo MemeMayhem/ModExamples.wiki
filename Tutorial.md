@@ -553,48 +553,48 @@ Check out `Advanced-Mod1` of our [mod examples](..)
 There are the requirements that we support now:
 
 ```lua
-    options = {
+options = {
+    ...
+    {
         ...
-        {
-            ...
-            -- limit relic
-            requirement = {
-                relic = "trolley_switch",
+        -- limit relic
+        requirement = {
+            relic = "trolley_switch",
+        },
+    },
+    {
+        ...
+        -- limit perk
+        requirement = {
+            perk = "gain_attack",
+        },
+    },
+    {
+        ...
+        -- limit relic rarity
+        requirement = {
+            relic_rarity = "epic",
+        },
+    },
+    {
+        ...
+        -- limit attributes, you can set multiple attributes, all of them must be satisfied to unlock
+        requirement = {
+            attributes = {
+                attack = 30,
             },
         },
-        {
-            ...
-            -- limit perk
-            requirement = {
-                perk = "gain_attack",
+    },
+    {
+        ...
+        -- limit selected options in previous events, all of them must be satisfied to unlock
+        requirement = {
+            choice_selected = {
+                ["my_choice_id"] = { 1 },
             },
         },
-        {
-            ...
-            -- limit relic rarity
-            requirement = {
-                relic_rarity = "epic",
-            },
-        },
-        {
-            ...
-            -- limit attributes, you can set multiple attributes, all of them must be satisfied to unlock
-            requirement = {
-                attributes = {
-                    attack = 30,
-                },
-            },
-        },
-        {
-            ...
-            -- limit selected options in previous events, all of them must be satisfied to unlock
-            requirement = {
-                choice_selected = {
-                    ["my_choice_id"] = { 1 },
-                },
-            },
-        },
-    }
+    },
+}
 ```
 </details>
 
