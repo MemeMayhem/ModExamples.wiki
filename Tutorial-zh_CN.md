@@ -596,6 +596,75 @@ options = {
 ```
 </details>
 
+## 在战斗中更换角色形象
+
+模组可以添加更多图片文件来在战斗中修改角色形象（比如小祥的变脸，塔菲的切换）
+
+打开模组目录`additions\textures`，然后把角色要用的其他图片放进去。图片名最好只包含英文小写字母和下划线。文件类型支持PNG和JPG。
+
+新增的两个图片文件是`my_character_angry.png`和`my_character_cry.png`。注意在脚本文件中引用时不要加文件后缀。
+
+
+然后要修改战斗时的角色，你还需要修改之前的Actor JSON文件：
+
+`additions\data\Actor.json`内容如下:
+
+```json
+{
+    "actors": {
+        "COMBAT Unit First Mod Character" : {
+            "parent": "_COMBAT Unit Mob",
+            "unitActor": {
+                "resource": {
+                    "name": "my_character_large"
+                },
+                "events": [
+                    {
+                        "actorTerm": {
+                            "onCustomEvent": {
+                                "identifier": "Transfer_Angry"
+                            }
+                        },
+                        "actions": [
+                            {
+                                "setModel": {
+                                    "type": "Sprite",
+                                    "name": "my_character_angry"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "actorTerm": {
+                            "onCustomEvent": {
+                                "identifier": "Transfer_Cry"
+                            }
+                        },
+                        "actions": [
+                            {
+                                "setModel": {
+                                    "type": "Sprite",
+                                    "name": "my_character_cry"
+                                }
+                            }
+                        ]
+                    },
+                ],
+                "modelScale": 0.5
+            }
+        }
+    }
+}
+```
+
+然后修改模组脚本，在你想改变形象时调用：
+
+```lua
+-- event_name 就是刚刚在actor里定义的"Transfer_Angry"或者"Transfer_Cry"
+-- 这里的unit是真正的unit实体，所以如果你用的caster引用那就需要用caster.unit
+Api:SendActorEvent(unit, event_name)  
+```
+
 ## 完整版本
 
 现在我们的模组所有的功能都有了，玩起来像这样：

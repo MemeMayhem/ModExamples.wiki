@@ -598,6 +598,76 @@ options = {
 ```
 </details>
 
+## Change Avatar During Battle
+
+You can ad more textures to change avatar during battle (Time Traveler's mood switch, PreBandleader's face for examples)
+
+Open `additions\textures` and put your extra textures there.
+
+Let's add 2 new textures: `my_character_angry.png` and `my_character_cry.png`. 
+
+
+We also need to modify Actor json file to define some event:
+
+Open `additions\data\Actor.json`:
+
+```json
+{
+    "actors": {
+        "COMBAT Unit First Mod Character" : {
+            "parent": "_COMBAT Unit Mob",
+            "unitActor": {
+                "resource": {
+                    "name": "my_character_large"
+                },
+                "events": [
+                    {
+                        "actorTerm": {
+                            "onCustomEvent": {
+                                "identifier": "Transfer_Angry"
+                            }
+                        },
+                        "actions": [
+                            {
+                                "setModel": {
+                                    "type": "Sprite",
+                                    "name": "my_character_angry"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "actorTerm": {
+                            "onCustomEvent": {
+                                "identifier": "Transfer_Cry"
+                            }
+                        },
+                        "actions": [
+                            {
+                                "setModel": {
+                                    "type": "Sprite",
+                                    "name": "my_character_cry"
+                                }
+                            }
+                        ]
+                    },
+                ],
+                "modelScale": 0.5
+            }
+        }
+    }
+}
+```
+
+Then you can call send actor event to change the sprite during battle!
+
+```lua
+-- event_name is what we have just definied in actor "Transfer_Angry" or "Transfer_Cry"
+-- notice the unit is the actual unit, so use caster.unit
+Api:SendActorEvent(unit, event_name)  
+```
+
+
 ## Put everything together
 
 Your mod now has everything. Let's check out how it plays:
